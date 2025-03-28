@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+</head>
+
+<body>
+  <%- include('navbar') %>
+  <div class="register-container">
+    <h1>Register</h1>
+    <form id="registerForm" action="/register" method="POST">
+      <input class="input-field" type="text" name="username" placeholder="Username" required><br>
+      <input class="input-field" type="password" id="password" name="password" placeholder="Password" required><br>
+      <input class="input-field" type="password" id="confirmPassword" placeholder="Confirm Password" required><br>
+      <p id="passwordError" class="error-message" style="display: none;">Passwords do not match.</p>
+      <button class="register-button" type="submit">Register</button>
+    </form>
+
+    <% if (error) { %>
+      <p><%= error %></p>
+    <% } %>
+
+    <div class="login-links">
+      <a href="/login">Already have an account? Login</a>
+    </div>
+  </div>
+
+  <script>
+    // ตรวจสอบรหัสผ่านก่อน submit
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const errorText = document.getElementById("passwordError");
+
+      if (password !== confirmPassword) {
+        e.preventDefault(); // หยุดการส่งฟอร์ม
+        errorText.style.display = "block";
+      } else {
+        errorText.style.display = "none";
+      }
+    });
+  </script>
+</body>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding-top: 120px;
+  }
+
+  .register-container h1 {
+    margin-bottom: 20px;
+    color: #990000;
+  }
+
+  .register-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 60px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 350px;
+  }
+
+  .register-button {
+    background: #990000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .register-button:hover {
+    background: #cc0000;
+  }
+
+  .input-field,
+  .register-button {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  .login-links {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .login-links a {
+    color: #990000;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .login-links a:hover {
+    text-decoration: underline;
+  }
+
+  .error-message {
+    color: red;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+
+</html>

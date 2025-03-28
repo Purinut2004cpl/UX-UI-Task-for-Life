@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification</title>
+</head>
+<body>
+    <%- include('navbar') %>
+  <h1>Notification</h1>
+  <p>This is a notification page accessible to everyone.</p>
+  <p><%= message %></p>  <!-- แสดงข้อความที่ส่งจาก controller -->
+</body>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding-top: 120px;
+    }
+
+  </style>
+</html>

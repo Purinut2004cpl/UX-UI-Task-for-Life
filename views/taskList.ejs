@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task List</title>
+</head>
+
+<body>
+  <%- include('navbar') %>
+
+<div class="task-container">
+      
+      <% tasks.forEach(function(task) { %>
+        <div class="task-item">
+          <strong><%= task.name %></strong><br>
+          Username: <%= task.username %><br>
+          Description: <%= task.description %><br>
+          Priority: <%= task.priority %><br>
+          <form action="/task/edit/<%= task.id %>" method="POST">
+            <input type="text" name="name" value="<%= task.name %>" placeholder="Edit Task Name">
+            <input type="text" name="description" value="<%= task.description %>" placeholder="Edit Task Description">
+            <input type="text" name="priority" value="<%= task.priority %>" placeholder="Edit Task Priority">
+            <button type="submit">Save Changes</button>
+          </form>
+        </div>
+      <% }); %>
+    </div>
+
+
+<!-- ฟอร์มเพิ่ม task ใหม่ -->
+<div class="task-container">
+  <!-- Delete First Task Button -->
+  <form action="/task/deleteFirst" method="POST" style="margin-bottom: 10px;">
+    <button type="submit">Delete First Task</button>
+  </form>
+
+  <!-- Delete Last Task Button -->
+  <form action="/task/deleteLast" method="POST" style="margin-bottom: 10px;">
+    <button type="submit">Delete Last Task</button>
+  </form>
+
+  <!-- Delete Selected Task -->
+  <form action="/task/delete" method="POST" style="margin-bottom: 20px;">
+    <select name="taskId" required>
+      <% tasks.forEach(function(task) { %>
+        <option value="<%= task.id %>"><%= task.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Delete Selected Task</button>
+  </form>
+
+  <% tasks.forEach(function(task) { %>
+    <div class="task-box">
+      <strong><%= task.name %></strong><br>
+      <p><%= task.description %></p>
+      <p>Priority: <%= task.priority %></p>
+    </div>
+  <% }); %>
+</div>
+
+<div class="task-container">
+  <div class="Addnew" style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
+  <form action="/tasks" method="POST">
+    <h2 style="color: white; text-align: center; display: flex; align-items: center; justify-content: center;">Add New Task</h2>
+    <input class="boxadd" type="text" name="name" placeholder="Task Name" required><br>
+    <textarea class="boxadd" name="description" placeholder="Task Description" required></textarea><br>
+    <input class="boxadd" type="text" name="priority" placeholder="Task Priority" required><br>
+    <button  type="submit" >Add Task</button>
+  </form>
+</div>
+
+
+
+</body>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding-top: 120px;
+  }
+
+  .task-container {
+  display: flex;  /* ใช้ Flexbox */
+  flex-wrap: wrap;  /* ให้ task ห่อหุ้มในบรรทัดใหม่เมื่อเต็ม */
+  gap: 20px;  /* ระยะห่างระหว่างแต่ละ task */
+  justify-content: flex-start; /* จัดเรียงจากซ้ายไปขวา */
+  padding-top: 60px;
+  padding-left: 10px;
+  
+}
+  .task-box {
+  background: rgb(255, 255, 255);
+  width: 280px;  /* กำหนดความกว้างของแต่ละ task */
+  height: 280px;  /* กำหนดความสูง */
+  padding: 10px;  /* ระยะห่างภายใน */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 15px;
+}
+
+
+.Addnew{
+  background: rgb(255, 0, 0);
+  width: 280px;  /* กำหนดความกว้างของแต่ละ task */
+  height: 280px;  /* กำหนดความสูง */
+  padding: 10px;  /* ระยะห่างภายใน */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 15px;
+  
+}
+
+</style>
+
+</html>

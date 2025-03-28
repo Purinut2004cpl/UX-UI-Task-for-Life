@@ -1,0 +1,71 @@
+<!-- views/main.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Main Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
+      background-color: rgba(255, 255, 255, 0.3); /* ใช้สีโปร่งแสงทับ */
+
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      margin-top: 270px;
+      padding-top: 120px;
+      position: relative;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #d1d1d1; 
+      color: rgb(0, 0, 0);
+      text-align: center;
+      padding: 10px;
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    .content {
+      text-align: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: white;
+      opacity: 0;
+      animation: fadeIn 3s forwards; /* ใส่แอนิเมชัน */
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <%- include('navbar') %>
+
+  <div class="content">
+    <h1>Welcome to time management</h1>
+  </div>
+
+  <div class="bottom-bar">
+    <!-- Bottom bar content -->
+    <p></p>
+  </div>
+
+</body>
+</html>

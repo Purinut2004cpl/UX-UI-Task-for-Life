@@ -1,0 +1,155 @@
+<div class="navbar">
+    <!-- ซ้าย: โลโก้ + ชื่อระบบ -->
+    <div class="nav-left">
+        <a href="/" class="logo-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Logo_of_Srinakharinwirot_University.svg"
+                alt="Logo" class="logo">
+        </a>
+        <a href="/" class="title-link">
+            <span class="title">Srinakharinwirot Time management</span>
+        </a>
+    </div>
+
+    <!-- ขวา: ปุ่ม Login / Register -->
+    <div class="nav-right">
+        <% if (typeof session !== 'undefined' && session.user) { %>  <!-- เช็คว่า session และ session.user มีค่าไหม -->
+            Welcome, <%= session.user.username %>!
+            <form action="/logout" method="POST" style="display:inline;">
+                <button class="nav-button" type="submit">Logout</button>
+            </form>
+        <% } else { %>
+            <a href="/login" class="nav-button">Login</a>
+            <a href="/register" class="nav-button">Register</a>
+        <% } %>
+    </div>
+</div>
+<div class="nav-menu">
+    <a class="boxtext" href="/tasklist">TASK</a>
+    <a class="boxtext" href="/notification">NOTIFICATION</a>
+    <a class="boxtext" target="_blank" href="https://moodle.swu.ac.th/">MOODLE SWU</a>
+    <a class="boxtext" target="_blank" href="https://supreme.swu.ac.th/portal/index.php">SUPREME</a>
+    <form action="/search" method="get" class="search-bar">
+        <input type="text" name="q" placeholder="Search">
+        <button type="submit" style="border: none; cursor: pointer; font-weight: bold;">SEARCH</button>
+    </form>
+</div>
+
+<style>
+    /* Navbar หลัก */
+    .navbar {
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 2px solid black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999; /* เพิ่ม z-index เพื่อให้ navbar อยู่ด้านบนสุด */
+}
+
+
+    /* โลโก้ */
+    .logo {
+        height: 80px;
+        /* ปรับขนาดโลโก้ให้เหมาะสม */
+    }
+
+    /* ข้อความชื่อระบบ */
+    .title {
+        font-size: 40px;
+        font-weight: bold;
+        color: #3b4a5a;
+        /* ปรับสีให้เข้ากับพื้นหลัง */
+    }
+
+    /* เมนูแต่ละปุ่ม */
+    .nav-menu a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        margin: 0 15px;
+    }
+
+    .nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* ปรับให้เมนูอยู่ตรงกลาง */
+    padding: 5px 20px;
+    background-color: #f8f8f8;
+    border-top: 1px solid black;
+    position: fixed;
+    top: 110px;
+    width: 100%;
+    z-index: 9998; /* ปรับ z-index สำหรับเมนู */
+}
+
+    /* ช่องค้นหา */
+    .search-bar {
+        display: flex;
+        /* จัดให้ input และปุ่มเรียงกัน */
+        align-items: center;
+        gap: 10px;
+        /* ระยะห่างระหว่าง input กับปุ่ม */
+        margin-left: auto;
+        /* ดันช่อง Search ไปชิดขวา */
+    }
+
+    /* ขนาดช่องค้นหา */
+    .search-bar input {
+        width: 500px;
+        /* ลดขนาดช่อง Search */
+        padding: 5px;
+        border-radius: 20px;
+        border: 1px solid gray;
+        text-align: center;
+        margin: 5px;
+    }
+
+    .boxtext:hover {
+        color: rgb(255, 0, 0);
+        /* เปลี่ยนสีตัวอักษรเพื่อให้อ่านง่ายขึ้น */
+        transition: 0.3s;
+        /* ทำให้การเปลี่ยนสีลื่นไหล */
+    }
+
+    .title-link {
+        text-decoration: none;
+
+    }
+
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-right {
+        display: flex;
+        gap: 10px;
+        margin-right: 30px;
+    }
+
+    .nav-button {
+        padding: 8px 16px;
+        background-color: #be3a3a;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .nav-button:hover {
+        background-color: #ff0000;
+        color: white;
+    }
+
+    body::-webkit-scrollbar {
+        display: none;
+    }
+    
+</style>
