@@ -7,21 +7,75 @@
 </head>
 <body>
     <%- include('navbar') %>
-  <h1>Notification</h1>
-  <p>This is a notification page accessible to everyone.</p>
-  <p><%= message %></p>  <!-- แสดงข้อความที่ส่งจาก controller -->
+    <div class="content">
+      <div class="title">
+        <p class="heading1">Notification</p1><br>
+        <p class="heading2">How would you like to recieve notifications</p2>
+      </div>
+      <br>
+      <form action="">
+        <legend class="box">
+          <input type="checkbox" id="EmailNotif">
+          <label value="Email Notification">Email</label><br>
+          <input type="checkbox" id="SMS">
+          <label value="SMS Notification">SMS</label><br>
+          <input type="checkbox" id="Phone Number">
+          <label value="Phone call">Phone call</label><br>
+          <input type="checkbox" id="Line">
+          <label value="Line Notification">Line</label>
+        </legend>
+        <br>
+        <button type="submit">Save settings ⚙</button>
+      </form>
+      <p1><%= message %></p1>  <!-- แสดงข้อความที่ส่งจาก controller -->
+    </div>
 </body>
 <style>
     body {
-      font-family: Arial, sans-serif;
       background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: top;
       height: 100vh;
       margin: 0;
-      padding-top: 120px;
+      padding-top: 180px;
+      font-family: Verdana, sans-serif;
     }
 
+    div.title {
+      text-align: center;
+      margin: 0 auto; 
+      width: 720px ;
+      height: auto;
+      padding: auto;
+      background: 3px rgba(255, 255, 255, 0.85);
+      border: 3px solid red;
+      border-radius: 5px;
+    }
+
+    p.heading1{
+      font-size: 27px;
+    }
+    p.heading2{
+      font-size: 24px;
+
+    }
+
+    legend.box {
+      margin: 0 auto; 
+      width: auto ;
+      padding: auto;
+      background-color: white;
+      border: 3px solid red;
+      border-radius: 5px;
+    }
+
+    button {
+      margin: 0 auto; 
+      width: auto ;
+      padding: auto;
+      border: 3px rgb(153,153,153);
+      border-radius: 5px;
+    }
   </style>
 </html>
