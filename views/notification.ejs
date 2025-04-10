@@ -7,27 +7,55 @@
 </head>
 <body>
     <%- include('navbar') %>
-    <div class="content">
-      <div class="title">
-        <p class="heading1">Notification</p1><br>
-        <p class="heading2">How would you like to recieve notifications</p2>
-      </div>
-      <br>
-      <form action="">
-        <legend class="box">
-          <input type="checkbox" id="EmailNotif">
-          <label value="Email Notification">Email</label><br>
-          <input type="checkbox" id="SMS">
-          <label value="SMS Notification">SMS</label><br>
-          <input type="checkbox" id="Phone Number">
-          <label value="Phone call">Phone call</label><br>
-          <input type="checkbox" id="Line">
-          <label value="Line Notification">Line</label>
-        </legend>
-        <br>
-        <button type="submit">Save settings ⚙</button>
+    
+      <form>
+        <div class="settings-box">
+          <div class="content">
+            <div class="titlemain">
+              <p class="heading1">Notification Settings</p>
+            </div>
+          <h3>Compliance Requests</h3>
+          <div class="setting-row">
+            <span>Each Compliance Request</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div>In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+          <div class="setting-row">
+            <span>Daily Summary: Compliance Requests</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+          <div class="setting-row">
+            <span>Weekly Summary: Compliance Requests</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+    
+          <h3>Configuration</h3>
+          <div class="setting-row">
+            <span>Each Configuration Issue</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+          <div class="setting-row">
+            <span>Daily Summary: Configuration Issues</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+          <div class="setting-row">
+            <span>Weekly Summary: Configuration Issues</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+    
+          <h3>Product Updates</h3>
+          <div class="setting-row">
+            <span>Concord Product Updates</span>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> In-App</label>
+            <label><div class="checkbox-wrapper-2"><input type="checkbox" class="sc-gJwTLC ikxBAC"></div> Email</label>
+          </div>
+          <button class="savebutton" type="submit">SAVE SETTING ⚙</button>
       </form>
-      <p1><%= message %></p1>  <!-- แสดงข้อความที่ส่งจาก controller -->
     </div>
 </body>
 <style>
@@ -38,44 +66,147 @@
       align-items: top;
       height: 100vh;
       margin: 0;
+      margin-top: 0px;
       padding-top: 180px;
-      font-family: Verdana, sans-serif;
+      font-family: Arial, sans-serif;
     }
 
-    div.title {
-      text-align: center;
-      margin: 0 auto; 
-      width: 720px ;
-      height: auto;
-      padding: auto;
-      background: 3px rgba(255, 255, 255, 0.85);
-      border: 3px solid red;
-      border-radius: 5px;
-    }
+    .settings-box {
+    width: 720px;
+    background: rgba(255, 255, 255, 0.8);
+    
+    border-radius: 15px;
+    padding: 20px;
+    margin: auto;
+  }
 
-    p.heading1{
-      font-size: 27px;
-    }
-    p.heading2{
-      font-size: 24px;
+  .settings-box h3 {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-top: 20px;
+  }
 
-    }
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 16px;
+  }
 
-    legend.box {
-      margin: 0 auto; 
-      width: auto ;
-      padding: auto;
-      background-color: white;
-      border: 3px solid red;
-      border-radius: 5px;
-    }
+  .setting-row span {
+    flex: 2;
+  }
 
-    button {
-      margin: 0 auto; 
-      width: auto ;
-      padding: auto;
-      border: 3px rgb(153,153,153);
-      border-radius: 5px;
+  .setting-row label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.2);
+  }
+  .titlemain{
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #990000;
+  }
+  .savebutton {
+    background: #990000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .savebutton:hover {
+    background: #cc0000;
+  }
+  .savebutton {
+    width: 100%;
+    /* ทำให้กว้างเต็ม */
+    max-width: 200px;
+    /* จำกัดขนาดสูงสุด */
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    /* ป้องกันการขยายขนาดผิดปกติ */
+  }
+  </style>
+  
+  
+  <style>
+    .checkbox-wrapper-2 .ikxBAC {
+      appearance: none;
+      background-color: #dfe1e4;
+      border-radius: 72px;
+      border-style: none;
+      flex-shrink: 0;
+      height: 20px;
+      margin: 0;
+      position: relative;
+      width: 30px;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC::before {
+      bottom: -6px;
+      content: "";
+      left: -6px;
+      position: absolute;
+      right: -6px;
+      top: -6px;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC,
+    .checkbox-wrapper-2 .ikxBAC::after {
+      transition: all 100ms ease-out;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC::after {
+      background-color: #fff;
+      border-radius: 50%;
+      content: "";
+      height: 14px;
+      left: 3px;
+      position: absolute;
+      top: 3px;
+      width: 14px;
+    }
+  
+    .checkbox-wrapper-2 input[type=checkbox] {
+      cursor: default;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC:hover {
+      background-color: #c9cbcd;
+      transition-duration: 0s;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC:checked {
+      background-color:  #990000;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC:checked::after {
+      background-color: #fff;
+      left: 13px;
+    }
+  
+    .checkbox-wrapper-2 :focus:not(.focus-visible) {
+      outline: 0;
+    }
+  
+    .checkbox-wrapper-2 .ikxBAC:checked:hover {
+      background-color:  #990000;
     }
   </style>
+  
+  
+ 
+  
 </html>
