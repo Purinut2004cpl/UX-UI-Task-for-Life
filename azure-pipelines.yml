@@ -16,6 +16,7 @@ steps:
 
   - script: |
       npm install
+      npm -g install jest
       npm test
     displayName: 'Install dependencies and test'
 
