@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Task List</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 
 <body>
@@ -29,27 +30,38 @@
     </div>
 
 
-<!-- ฟอร์มเพิ่ม task ใหม่ -->
-<div class="task-container">
+<!-- ปุ่ม toggle -->
+<button onclick="toggleTaskTools()" style="margin-right: 10px;" class="btn btn-secondary mb-3">Setting Task</button>
+
+<!-- กล่องปุ่มที่ต้องการซ่อน -->
+<div id="taskTools" style="display: none;">
   <!-- Delete First Task Button -->
   <form action="/task/deleteFirst" method="POST" style="margin-bottom: 10px;">
-    <button type="submit">Delete First Task</button>
+    <button type="submit" class="btn btn-danger">Delete First Task</button>
   </form>
 
   <!-- Delete Last Task Button -->
   <form action="/task/deleteLast" method="POST" style="margin-bottom: 10px;">
-    <button type="submit">Delete Last Task</button>
+    <button type="submit" class="btn btn-danger">Delete Last Task</button>
   </form>
 
   <!-- Delete Selected Task -->
   <form action="/task/delete" method="POST" style="margin-bottom: 20px;">
-    <select name="taskId" required>
+    <select name="taskId" required class="form-control mb-2">
       <% tasks.forEach(function(task) { %>
         <option value="<%= task.id %>"><%= task.name %></option>
       <% }); %>
     </select>
-    <button type="submit">Delete Selected Task</button>
+    <button type="submit" class="btn btn-danger">Delete Selected Task</button>
   </form>
+</div>
+
+<script>
+  function toggleTaskTools() {
+    const tools = document.getElementById('taskTools');
+    tools.style.display = tools.style.display === 'none' ? 'block' : 'none';
+  }
+</script>
 
   <% tasks.forEach(function(task) { %>
     <div class="task-box">
@@ -62,8 +74,8 @@
 
 <div class="task-container">
   <div class="Addnew" style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
-  <form action="/tasks" method="POST">
-    <h2 style="color: white; text-align: center; display: flex; align-items: center; justify-content: center;">Add New Task</h2>
+  <form class="addnewform" action="/tasks" method="POST">
+    <h2 style="font-weight: bold; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">Add New Task</h2>
     <input class="boxadd" type="text" name="name" placeholder="Task Name" required><br>
     <textarea class="boxadd" name="description" placeholder="Task Description" required></textarea><br>
     <input class="boxadd" type="text" name="priority" placeholder="Task Priority" required><br>
@@ -94,8 +106,21 @@
   padding-top: 60px;
   padding-left: 10px;
   
+  
 }
   .task-box {
+  background: rgb(255, 255, 255);
+  width: 120px;  /* กำหนดความกว้างของแต่ละ task */
+  height: 120px;  /* กำหนดความสูง */
+  padding: 10px;  /* ระยะห่างภายใน */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 15px;
+  opacity: 90%;
+}
+.task-item {
   background: rgb(255, 255, 255);
   width: 280px;  /* กำหนดความกว้างของแต่ละ task */
   height: 280px;  /* กำหนดความสูง */
@@ -105,11 +130,13 @@
   justify-content: space-between;
   align-items: flex-start;
   border-radius: 15px;
+  opacity: 90%;
 }
 
 
+
 .Addnew{
-  background: rgb(255, 0, 0);
+  background: #990000;
   width: 280px;  /* กำหนดความกว้างของแต่ละ task */
   height: 280px;  /* กำหนดความสูง */
   padding: 10px;  /* ระยะห่างภายใน */
@@ -118,8 +145,25 @@
   justify-content: space-between;
   align-items: flex-start;
   border-radius: 15px;
+  margin-right: 20px;
   
 }
+.boxadd{
+    width: 100%;
+    /* ทำให้กว้างเต็ม */
+    max-width: 225.39px;
+    /* จำกัดขนาดสูงสุด */
+    padding: 6px;
+    margin: 2px 0;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+    /* ป้องกันการขยายขนาดผิดปกติ */
+  }
+  .addnewform{
+    
+
+  }
 
 </style>
 

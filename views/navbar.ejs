@@ -11,44 +11,46 @@
     </div>
 
     <!-- ขวา: ปุ่ม Login / Register -->
-    <div class="nav-right">
-        <% if (typeof session !== 'undefined' && session.user) { %>  <!-- เช็คว่า session และ session.user มีค่าไหม -->
+    <div class="nav-right" style="align-items: center; font-weight: bold;">
+        <% if (typeof session !=='undefined' && session.user) { %> <!-- เช็คว่า session และ session.user มีค่าไหม -->
             Welcome, <%= session.user.username %>!
-            <form action="/logout" method="POST" style="display:inline;">
-                <button class="nav-button" type="submit">Logout</button>
-            </form>
-        <% } else { %>
-            <a href="/login" class="nav-button">Login</a>
-            <a href="/register" class="nav-button">Register</a>
-        <% } %>
+                <form action="/logout" method="POST" style="display:inline;">
+                    <button class="nav-button" type="submit">Logout</button>
+                </form>
+                <% } else { %>
+                    <a href="/login" class="nav-button">Login</a>
+                    <a href="/register" class="nav-button">Register</a>
+                    <% } %>
     </div>
 </div>
 <div class="nav-menu">
     <a class="boxtext" href="/tasklist">TASK</a>
     <a class="boxtext" href="/notification">NOTIFICATION</a>
     <a class="boxtext" target="_blank" href="https://moodle.swu.ac.th/">MOODLE SWU</a>
-    <a class="boxtext" target="_blank" href="https://supreme.swu.ac.th/portal/index.php">SUPREME</a>
+    <a class="boxtext" target="_blank" href="https://supreme.swu.ac.th/">SUPREME</a>
     <form action="/search" method="get" class="search-bar">
         <input type="text" name="q" placeholder="Search">
-        <button type="submit" style="border: none; cursor: pointer; font-weight: bold; background-color: #f8f8f8 ; font-size: 16px  ;">SEARCH</button>
+        <button type="submit"
+            style="border: none; cursor: pointer; font-weight: bold; background-color: #f8f8f8 ; font-size: 16px  ;">SEARCH</button>
     </form>
 </div>
 
 <style>
     /* Navbar หลัก */
     .navbar {
-    background-color: rgb(255, 255, 255);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 20px;
-    border-bottom: 2px solid black;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 9999; /* เพิ่ม z-index เพื่อให้ navbar อยู่ด้านบนสุด */
-}
+        background-color: rgb(255, 255, 255);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        border-bottom: 2px solid black;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        /* เพิ่ม z-index เพื่อให้ navbar อยู่ด้านบนสุด */
+    }
 
 
     /* โลโก้ */
@@ -74,17 +76,19 @@
     }
 
     .nav-menu {
-    display: flex;
-    align-items: center;
-    justify-content: center; /* ปรับให้เมนูอยู่ตรงกลาง */
-    padding: 5px 20px;
-    background-color: #f8f8f8;
-    border-top: 1px solid black;
-    position: fixed;
-    top: 110px;
-    width: 100%;
-    z-index: 9998; /* ปรับ z-index สำหรับเมนู */
-}
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* ปรับให้เมนูอยู่ตรงกลาง */
+        padding: 5px 20px;
+        background-color: #f8f8f8;
+        border-top: 1px solid black;
+        position: fixed;
+        top: 110px;
+        width: 100%;
+        z-index: 9998;
+        /* ปรับ z-index สำหรับเมนู */
+    }
 
     /* ช่องค้นหา */
     .search-bar {
@@ -151,5 +155,10 @@
     body::-webkit-scrollbar {
         display: none;
     }
-    
+
+    a:hover {
+        color: inherit !important;
+        text-decoration: none !important;
+        /* ถ้าไม่ต้องการ underline */
+    }
 </style>

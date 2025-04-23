@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="20" failures="0" errors="0" time="0.522">
-  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-10T10:27:17" time="0.415" tests="2">
-    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.213">
+<testsuites name="jest tests" tests="20" failures="0" errors="0" time="0.68">
+  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-23T16:59:10" time="0.528" tests="2">
+    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.238">
     </testcase>
-    <testcase classname="Encryption Utility should throw an error if decryption fails" name="Encryption Utility should throw an error if decryption fails" time="0.004">
+    <testcase classname="Encryption Utility should throw an error if decryption fails" name="Encryption Utility should throw an error if decryption fails" time="0.003">
     </testcase>
   </testsuite>
-  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-10T10:27:17" time="0.049" tests="18">
+  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-23T16:59:10" time="0.11" tests="18">
     <testcase classname="Task and LinkedList Class addTask and getAllTasks should work correctly" name="Task and LinkedList Class addTask and getAllTasks should work correctly" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.002">
+    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class getTasksByUsername should return filtered tasks" name="Task and LinkedList Class getTasksByUsername should return filtered tasks" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class searchTaskByName should return matching tasks for a user" name="Task and LinkedList Class searchTaskByName should return matching tasks for a user" time="0">
+    <testcase classname="Task and LinkedList Class searchTaskByName should return matching tasks for a user" name="Task and LinkedList Class searchTaskByName should return matching tasks for a user" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class loadTasksFromFile should read and parse tasks" name="Task and LinkedList Class loadTasksFromFile should read and parse tasks" time="0.001">
+    <testcase classname="Task and LinkedList Class loadTasksFromFile should read and parse tasks" name="Task and LinkedList Class loadTasksFromFile should read and parse tasks" time="0">
     </testcase>
     <testcase classname="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" name="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class saveTasksToFile should write data to file" name="Task and LinkedList Class saveTasksToFile should write data to file" time="0.001">
+    <testcase classname="Task and LinkedList Class saveTasksToFile should write data to file" name="Task and LinkedList Class saveTasksToFile should write data to file" time="0">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteFirst should remove first node" name="Task and LinkedList Class deleteFirst should remove first node" time="0">
     </testcase>
@@ -37,7 +37,7 @@
     </testcase>
     <testcase classname="Task and LinkedList Class deleteFirst, deleteLast, deleteSelected on empty list returns null" name="Task and LinkedList Class deleteFirst, deleteLast, deleteSelected on empty list returns null" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteLast on single-element list" name="Task and LinkedList Class deleteLast on single-element list" time="0.001">
+    <testcase classname="Task and LinkedList Class deleteLast on single-element list" name="Task and LinkedList Class deleteLast on single-element list" time="0.002">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" name="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" time="0">
     </testcase>
