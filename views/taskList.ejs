@@ -11,77 +11,88 @@
 <body>
   <%- include('navbar') %>
 
-<div class="task-container">
-      
-      <% tasks.forEach(function(task) { %>
+    <div class="task-container">
+      <% tasks.forEach(function(task, index) { %>
         <div class="task-item">
-          <strong><%= task.name %></strong><br>
-          Username: <%= task.username %><br>
-          Description: <%= task.description %><br>
-          Priority: <%= task.priority %><br>
-          <form action="/task/edit/<%= task.id %>" method="POST">
-            <input type="text" name="name" value="<%= task.name %>" placeholder="Edit Task Name">
-            <input type="text" name="description" value="<%= task.description %>" placeholder="Edit Task Description">
-            <input type="text" name="priority" value="<%= task.priority %>" placeholder="Edit Task Priority">
-            <button type="submit">Save Changes</button>
-          </form>
+          <strong>
+            <%= task.name %>
+          </strong>
+          <strong>Username:</strong> <%= task.username %><br>
+          <strong>Description:</strong><%= task.description %><br>
+          <strong>Priority:</strong> <%= task.priority %><br>
+
+                <!-- ปุ่ม toggle แสดง/ซ่อนฟอร์ม -->
+                <button type="button" class="btn btn-sm btn-outline-primary mb-2" data-index="<%= index %>"
+                  onclick="toggleEditForm(this)">
+                  Edit Task
+                </button>
+
+
+                <!-- ฟอร์มที่จะแสดง/ซ่อน -->
+                <form id="editForm-<%= index %>" action="/task/edit/<%= task.id %>" method="POST"
+                  style="display: none;">
+                  <input type="text" name="name" value="<%= task.name %>" placeholder="Edit Task Name">
+                  <input type="text" name="description" value="<%= task.description %>"placeholder="Edit Task Description">
+                  <input type="text" name="priority" value="<%= task.priority %>" placeholder="Edit Task Priority">
+                  <button type="submit">Save Changes</button>
+                </form>
         </div>
-      <% }); %>
+        <% }); %>
     </div>
 
 
-<!-- ปุ่ม toggle -->
-<button onclick="toggleTaskTools()" style="margin-right: 10px;" class="btn btn-secondary mb-3">Setting Task</button>
+    <!-- ปุ่ม toggle -->
+    <button onclick="toggleTaskTools()" style="margin-right: 10px; margin-left: 10px;" class="btn btn-secondary mb-3">Setting Task</button>
 
-<!-- กล่องปุ่มที่ต้องการซ่อน -->
-<div id="taskTools" style="display: none;">
-  <!-- Delete First Task Button -->
-  <form action="/task/deleteFirst" method="POST" style="margin-bottom: 10px;">
-    <button type="submit" class="btn btn-danger">Delete First Task</button>
-  </form>
+    <!-- กล่องปุ่มที่ต้องการซ่อน -->
+    <div id="taskTools" style="display: none;">
+      <!-- Delete First Task Button -->
+      <form action="/task/deleteFirst" method="POST" style="margin-bottom: 10px;">
+        <button type="submit" class="btn btn-danger">Delete First Task</button>
+      </form>
 
-  <!-- Delete Last Task Button -->
-  <form action="/task/deleteLast" method="POST" style="margin-bottom: 10px;">
-    <button type="submit" class="btn btn-danger">Delete Last Task</button>
-  </form>
+      <!-- Delete Last Task Button -->
+      <form action="/task/deleteLast" method="POST" style="margin-bottom: 10px;">
+        <button type="submit" class="btn btn-danger">Delete Last Task</button>
+      </form>
 
-  <!-- Delete Selected Task -->
-  <form action="/task/delete" method="POST" style="margin-bottom: 20px;">
-    <select name="taskId" required class="form-control mb-2">
-      <% tasks.forEach(function(task) { %>
-        <option value="<%= task.id %>"><%= task.name %></option>
-      <% }); %>
-    </select>
-    <button type="submit" class="btn btn-danger">Delete Selected Task</button>
-  </form>
-</div>
-
-<script>
-  function toggleTaskTools() {
-    const tools = document.getElementById('taskTools');
-    tools.style.display = tools.style.display === 'none' ? 'block' : 'none';
-  }
-</script>
-
-  <% tasks.forEach(function(task) { %>
-    <div class="task-box">
-      <strong><%= task.name %></strong><br>
-      <p><%= task.description %></p>
-      <p>Priority: <%= task.priority %></p>
+      <!-- Delete Selected Task -->
+      <form action="/task/delete" method="POST" style="margin-bottom: 20px;">
+        <select name="taskId" required class="form-control mb-2">
+          <% tasks.forEach(function(task) { %>
+            <option value="<%= task.id %>">
+              <%= task.name %>
+            </option>
+            <% }); %>
+        </select>
+        <button type="submit" class="btn btn-danger">Delete Selected Task</button>
+      </form>
     </div>
-  <% }); %>
-</div>
 
-<div class="task-container">
-  <div class="Addnew" style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
-  <form class="addnewform" action="/tasks" method="POST">
-    <h2 style="font-weight: bold; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">Add New Task</h2>
-    <input class="boxadd" type="text" name="name" placeholder="Task Name" required><br>
-    <textarea class="boxadd" name="description" placeholder="Task Description" required></textarea><br>
-    <input class="boxadd" type="text" name="priority" placeholder="Task Priority" required><br>
-    <button  type="submit" >Add Task</button>
-  </form>
-</div>
+    <script>
+      function toggleEditForm(button) {
+        const index = button.getAttribute('data-index');
+        const form = document.getElementById('editForm-' + index);
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      }
+
+      function toggleTaskTools() {
+        const tools = document.getElementById('taskTools');
+        tools.style.display = tools.style.display === 'none' ? 'block' : 'none';
+      }
+    </script>
+
+        <div class="task-container">
+          <div class="Addnew"
+            style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
+            <form class="addnewform" action="/tasks" method="POST">
+              <h2 style="font-weight: bold; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">ADD TASK</h2>
+              <input class="boxadd" type="text" name="name" placeholder="Task Name" required><br>
+              <textarea class="boxadd" name="description" placeholder="Task Description" required></textarea><br>
+              <input class="boxadd" type="text" name="priority" placeholder="Task Priority" required><br>
+              <button type="submit">Add Task</button>
+            </form>
+          </div>
 
 
 
@@ -93,62 +104,84 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    
     margin: 0;
     padding-top: 120px;
   }
 
   .task-container {
-  display: flex;  /* ใช้ Flexbox */
-  flex-wrap: wrap;  /* ให้ task ห่อหุ้มในบรรทัดใหม่เมื่อเต็ม */
-  gap: 20px;  /* ระยะห่างระหว่างแต่ละ task */
-  justify-content: flex-start; /* จัดเรียงจากซ้ายไปขวา */
-  padding-top: 60px;
-  padding-left: 10px;
-  
-  
-}
+    display: flex;
+    /* ใช้ Flexbox */
+    flex-wrap: wrap;
+    /* ให้ task ห่อหุ้มในบรรทัดใหม่เมื่อเต็ม */
+    gap: 20px;
+    /* ระยะห่างระหว่างแต่ละ task */
+    justify-content: flex-start;
+    /* จัดเรียงจากซ้ายไปขวา */
+    padding-top: 60px;
+    padding-left: 10px;
+
+
+  }
+
   .task-box {
-  background: rgb(255, 255, 255);
-  width: 120px;  /* กำหนดความกว้างของแต่ละ task */
-  height: 120px;  /* กำหนดความสูง */
-  padding: 10px;  /* ระยะห่างภายใน */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-radius: 15px;
-  opacity: 90%;
-}
-.task-item {
-  background: rgb(255, 255, 255);
-  width: 280px;  /* กำหนดความกว้างของแต่ละ task */
-  height: 280px;  /* กำหนดความสูง */
-  padding: 10px;  /* ระยะห่างภายใน */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-radius: 15px;
-  opacity: 90%;
-}
+    background: rgb(255, 255, 255);
+    width: 120px;
+    /* กำหนดความกว้างของแต่ละ task */
+    height: 120px;
+    /* กำหนดความสูง */
+    padding: 10px;
+    /* ระยะห่างภายใน */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 15px;
+    opacity: 90%;
+  }
+
+  .task-item {
+    background: rgb(255, 255, 255);
+    width: 280px;
+    /* กำหนดความกว้างของแต่ละ task */
+    height: 280px;
+    /* กำหนดความสูง */
+    padding: 10px;
+    /* ระยะห่างภายใน */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 15px;
+    opacity: 90%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+    white-space: normal;
+    max-height: 280px;
+    overflow-y: auto;
+  }
 
 
 
-.Addnew{
-  background: #990000;
-  width: 280px;  /* กำหนดความกว้างของแต่ละ task */
-  height: 280px;  /* กำหนดความสูง */
-  padding: 10px;  /* ระยะห่างภายใน */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-radius: 15px;
-  margin-right: 20px;
-  
-}
-.boxadd{
+  .Addnew {
+    background: #990000;
+    width: 280px;
+    /* กำหนดความกว้างของแต่ละ task */
+    height: 280px;
+    /* กำหนดความสูง */
+    padding: 10px;
+    /* ระยะห่างภายใน */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 15px;
+    margin-right: 20px;
+
+  }
+
+  .boxadd {
     width: 100%;
     /* ทำให้กว้างเต็ม */
     max-width: 225.39px;
@@ -160,11 +193,13 @@
     box-sizing: border-box;
     /* ป้องกันการขยายขนาดผิดปกติ */
   }
-  .addnewform{
-    
 
-  }
-
+  .btn-danger{
+    color: #000000;
+    background-color: #f8f8f8;
+    border-color: grey;
+    font-weight: bold;
+   }
 </style>
 
 </html>
