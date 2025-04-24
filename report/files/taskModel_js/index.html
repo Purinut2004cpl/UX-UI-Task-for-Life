@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Plato - taskModel.js</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <!--[if lt IE 9]>
+  <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+
+  <link href="../../assets/css/vendor/morris.css" rel="stylesheet">
+  <link href="../../assets/css/vendor/bootstrap.css" rel="stylesheet">
+  <link href="../../assets/css/vendor/font-awesome.css" rel="stylesheet">
+  <link href="../../assets/css/vendor/codemirror.css" rel="stylesheet">
+  <link href="../../assets/css/plato.css" rel="stylesheet">
+  <link href="../../assets/css/plato-file.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="navbar navbar-fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="http://github.com/es-analysis/plato">Plato on Github</a>
+    <ul class="nav navbar-nav">
+      <li>
+        <a href="../../index.html">Report Home</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="jumbotron">
+  <div class="container">
+    <h1>taskModel.js</h1>
+  </div>
+</div>
+
+<div class="container aggregate-stats">
+  <div class="row">
+    <div class="col-md-6">
+      <h2 class="header">Maintainability <a href="http://blogs.msdn.com/b/codeanalysis/archive/2007/11/20/maintainability-index-range-and-meaning.aspx"><i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="A value between 0 and 100 that represents the relative ease of maintaining the code. A high value means better maintainability." data-original-title="Maintainability Index"  data-container="body"></i></a></h2>
+      <p class="stat">73.25</p>
+    </div>
+    <div class="col-md-6">
+      <h2 class="header">Lines of code <i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="Source Lines of Code / Logical Lines of Code" data-original-title="SLOC/LSLOC" data-container="body"></i></h2>
+      <p class="stat">177</p>
+    </div>
+  </div>
+  <div class="row historical">
+    <div class="col-md-6">
+      <p id="chart_historical_maint" class="chart"></p>
+    </div>
+    <div class="col-md-6">
+      <p id="chart_historical_sloc" class="chart"></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <h2 class="header">Difficulty  <a href="http://en.wikipedia.org/wiki/Halstead_complexity_measures"><i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="The difficulty measure is related to the difficulty of the program to write or understand." data-original-title="Difficulty" data-container="body"></i></a></h2>
+      <p class="stat">46.67</p>
+    </div>
+    <div class="col-md-6">
+      <h2 class="header">Estimated Errors  <a href="http://en.wikipedia.org/wiki/Halstead_complexity_measures"><i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="Halstead's delivered bugs is an estimate for the number of errors in the implementation." data-original-title="Delivered Bugs" data-container="body"></i></a></h2>
+      <p class="stat">1.23</p>
+    </div>
+  </div>
+</div>
+
+<div class="container charts">
+  <div class="row">
+    <h2 class="header">Function weight</h2>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <h3 class="chart-header">By Complexity <a href="http://en.wikipedia.org/wiki/Cyclomatic_complexity"><i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="This metric counts the number of distinct paths through a block of code. Lower values are better." data-original-title="Cyclomatic Complexity" data-container="body"></i></a></h3>
+      <div id="fn-by-complexity" class="stat"></div>
+    </div>
+    <div class="col-md-6">
+      <h3 class="chart-header">By SLOC  <i class="icon icon-info-sign" rel="popover" data-placement="top" data-trigger="hover" data-content="Source Lines of Code / Logical Lines of Code" data-original-title="SLOC/LSLOC" data-container="body"></i></h3>
+      <div id="fn-by-sloc" class="stat"></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <textarea id="file-source" class="col-md-12">const fs = require(&#039;fs&#039;);
+const Encryption = require(&#039;../util&#039;);
+
+util = new Encryption();
+
+// Define a Node for the LinkedList
+class Node {
+  constructor(data) {
+    this.data = data;
+    this.next = null;
+  }
+}
+
+// Define the LinkedList class
+class LinkedList {
+  constructor() {
+    this.head = null;
+    this.size = 0;
+  }
+
+  // Add a new node to the end of the list
+  append(data) {
+    const newNode = new Node(data);
+    if (!this.head) {
+      this.head = newNode;
+    } else {
+      let current = this.head;
+      while (current.next) {
+        current = current.next;
+      }
+      current.next = newNode;
+    }
+    this.size++;
+  }
+
+  // Find a node by a condition
+  find(conditionFn) {
+    let current = this.head;
+    while (current) {
+      if (conditionFn(current.data)) {
+        return current.data;
+      }
+      current = current.next;
+    }
+    return null;
+  }
+
+  // Filter nodes by a condition
+  filter(conditionFn) {
+    const results = [];
+    let current = this.head;
+    while (current) {
+      if (conditionFn(current.data)) {
+        results.push(current.data);
+      }
+      current = current.next;
+    }
+    return results;
+  }
+
+  // Convert the LinkedList to an array
+  toArray() {
+    const result = [];
+    let current = this.head;
+    while (current) {
+      result.push(current.data);
+      current = current.next;
+    }
+    return result;
+  }
+
+  // Load data from an array
+  fromArray(array) {
+    array.forEach(item =&gt; this.append(item));
+  }
+
+  // Delete the first node
+  deleteFirst() {
+    if (!this.head) return null; // List is empty
+    const deletedNode = this.head;
+    this.head = this.head.next;
+    this.size--;
+    return deletedNode.data;
+  }
+
+  // Delete the last node
+  deleteLast() {
+    if (!this.head) return null; // List is empty
+    if (!this.head.next) { // Only one node in the list
+      const deletedNode = this.head;
+      this.head = null;
+      this.size--;
+      return deletedNode.data;
+    }
+    let current = this.head;
+    while (current.next &amp;&amp; current.next.next) {
+      current = current.next;
+    }
+    const deletedNode = current.next;
+    current.next = null;
+    this.size--;
+    return deletedNode.data;
+  }
+
+  // Delete a node by a condition
+  deleteSelected(conditionFn) {
+    if (!this.head) return null; // List is empty
+    if (conditionFn(this.head.data)) { // Check if the head matches
+      const deletedNode = this.head;
+      this.head = this.head.next;
+      this.size--;
+      return deletedNode.data;
+    }
+    let current = this.head;
+    while (current.next) {
+      if (conditionFn(current.next.data)) {
+        const deletedNode = current.next;
+        current.next = current.next.next;
+        this.size--;
+        return deletedNode.data;
+      }
+      current = current.next;
+    }
+    return null; // No matching node found
+  }
+}
+
+class Task {
+  constructor() {
+    this.tasks = new LinkedList();
+  }
+
+  // Load tasks from a file
+  loadTasksFromFile(filePath) {
+    try {
+      const data = fs.readFileSync(filePath, &#039;utf8&#039;);
+      const tasksArray = JSON.parse(data);
+      this.tasks.fromArray(tasksArray);
+    } catch (err) {
+      console.error(&#039;Error loading tasks from file:&#039;, err);
+    }
+  }
+
+  // Get all tasks
+  getAllTasks() {
+    return this.tasks.toArray();
+  }
+
+  // Get task by ID
+  getTaskById(taskId) {
+    return this.tasks.find(task =&gt; task.id === parseInt(taskId));
+  }
+
+  // Get tasks by username
+  getTasksByUsername(username) {
+    return this.tasks.filter(task =&gt; task.username === username);
+  }
+
+  // Add a new task
+  addTask(newTask) {
+    newTask.id = this.tasks.size + 1; // Generate a new ID
+    this.tasks.append(newTask);
+  }
+
+  // Save tasks to a file
+  saveTasksToFile(filePath) {
+    const tasksArray = this.tasks.toArray();
+    fs.writeFileSync(filePath, JSON.stringify(tasksArray, null, 2), &#039;utf8&#039;);
+  }
+
+  // Search tasks by name
+  searchTaskByName(taskName, user) {
+    return this.tasks.filter(task =&gt; task.name.toLowerCase().includes(taskName.toLowerCase()) &amp;&amp; task.username === user);
+  }
+}
+
+module.exports = Task;</textarea>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>.</p>
+  </div>
+</footer>
+
+<script type="text/html" id="complexity-popover-template">
+  <div class="complexity-notice">
+    Complexity : {{ cyclomatic }} <br>
+    Length : {{ halstead.length }} <br>
+    Difficulty : {{ halstead.difficulty.toFixed(2) }} <br>
+    Est # bugs : {{ halstead.bugs.toFixed(2) }}<br>
+  </div>
+</script>
+
+<script type="text/javascript" src="../../assets/scripts/bundles/core-bundle.js"></script>
+<script type="text/javascript" src="../../assets/scripts/bundles/codemirror.js"></script>
+<script type="text/javascript" src="../../assets/scripts/codemirror.markpopovertext.js"></script>
+<script type="text/javascript" src="report.js"></script>
+<script type="text/javascript" src="report.history.js"></script>
+<script type="text/javascript" src="../../assets/scripts/plato-file.js"></script>
+</body>
+</html>

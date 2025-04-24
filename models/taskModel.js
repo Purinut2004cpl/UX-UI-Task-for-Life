@@ -18,8 +18,8 @@ class LinkedList {
     this.size = 0;
   }
 
-  // Add a new node to the end of the list
   append(data) {
+    console.time('LinkedList.append');
     const newNode = new Node(data);
     if (!this.head) {
       this.head = newNode;
@@ -31,22 +31,25 @@ class LinkedList {
       current.next = newNode;
     }
     this.size++;
+    console.timeEnd('LinkedList.append');
   }
 
-  // Find a node by a condition
   find(conditionFn) {
+    console.time('LinkedList.find');
     let current = this.head;
     while (current) {
       if (conditionFn(current.data)) {
+        console.timeEnd('LinkedList.find');
         return current.data;
       }
       current = current.next;
     }
+    console.timeEnd('LinkedList.find');
     return null;
   }
 
-  // Filter nodes by a condition
   filter(conditionFn) {
+    console.time('LinkedList.filter');
     const results = [];
     let current = this.head;
     while (current) {
@@ -55,41 +58,52 @@ class LinkedList {
       }
       current = current.next;
     }
+    console.timeEnd('LinkedList.filter');
     return results;
   }
 
-  // Convert the LinkedList to an array
   toArray() {
+    console.time('LinkedList.toArray');
     const result = [];
     let current = this.head;
     while (current) {
       result.push(current.data);
       current = current.next;
     }
+    console.timeEnd('LinkedList.toArray');
     return result;
   }
 
-  // Load data from an array
   fromArray(array) {
+    console.time('LinkedList.fromArray');
     array.forEach(item => this.append(item));
+    console.timeEnd('LinkedList.fromArray');
   }
 
-  // Delete the first node
   deleteFirst() {
-    if (!this.head) return null; // List is empty
+    console.time('LinkedList.deleteFirst');
+    if (!this.head) {
+      console.timeEnd('LinkedList.deleteFirst');
+      return null;
+    }
     const deletedNode = this.head;
     this.head = this.head.next;
     this.size--;
+    console.timeEnd('LinkedList.deleteFirst');
     return deletedNode.data;
   }
 
-  // Delete the last node
   deleteLast() {
-    if (!this.head) return null; // List is empty
-    if (!this.head.next) { // Only one node in the list
+    console.time('LinkedList.deleteLast');
+    if (!this.head) {
+      console.timeEnd('LinkedList.deleteLast');
+      return null;
+    }
+    if (!this.head.next) {
       const deletedNode = this.head;
       this.head = null;
       this.size--;
+      console.timeEnd('LinkedList.deleteLast');
       return deletedNode.data;
     }
     let current = this.head;
@@ -99,16 +113,21 @@ class LinkedList {
     const deletedNode = current.next;
     current.next = null;
     this.size--;
+    console.timeEnd('LinkedList.deleteLast');
     return deletedNode.data;
   }
 
-  // Delete a node by a condition
   deleteSelected(conditionFn) {
-    if (!this.head) return null; // List is empty
-    if (conditionFn(this.head.data)) { // Check if the head matches
+    console.time('LinkedList.deleteSelected');
+    if (!this.head) {
+      console.timeEnd('LinkedList.deleteSelected');
+      return null;
+    }
+    if (conditionFn(this.head.data)) {
       const deletedNode = this.head;
       this.head = this.head.next;
       this.size--;
+      console.timeEnd('LinkedList.deleteSelected');
       return deletedNode.data;
     }
     let current = this.head;
@@ -117,11 +136,13 @@ class LinkedList {
         const deletedNode = current.next;
         current.next = current.next.next;
         this.size--;
+        console.timeEnd('LinkedList.deleteSelected');
         return deletedNode.data;
       }
       current = current.next;
     }
-    return null; // No matching node found
+    console.timeEnd('LinkedList.deleteSelected');
+    return null;
   }
 }
 
@@ -130,8 +151,8 @@ class Task {
     this.tasks = new LinkedList();
   }
 
-  // Load tasks from a file
   loadTasksFromFile(filePath) {
+    console.time('Task.loadTasksFromFile');
     try {
       const data = fs.readFileSync(filePath, 'utf8');
       const tasksArray = JSON.parse(data);
@@ -139,38 +160,52 @@ class Task {
     } catch (err) {
       console.error('Error loading tasks from file:', err);
     }
+    console.timeEnd('Task.loadTasksFromFile');
   }
 
-  // Get all tasks
   getAllTasks() {
-    return this.tasks.toArray();
+    console.time('Task.getAllTasks');
+    const result = this.tasks.toArray();
+    console.timeEnd('Task.getAllTasks');
+    return result;
   }
 
-  // Get task by ID
   getTaskById(taskId) {
-    return this.tasks.find(task => task.id === parseInt(taskId));
+    console.time('Task.getTaskById');
+    const result = this.tasks.find(task => task.id === parseInt(taskId));
+    console.timeEnd('Task.getTaskById');
+    return result;
   }
 
-  // Get tasks by username
   getTasksByUsername(username) {
-    return this.tasks.filter(task => task.username === username);
+    console.time('Task.getTasksByUsername');
+    const result = this.tasks.filter(task => task.username === username);
+    console.timeEnd('Task.getTasksByUsername');
+    return result;
   }
 
-  // Add a new task
   addTask(newTask) {
-    newTask.id = this.tasks.size + 1; // Generate a new ID
+    console.time('Task.addTask');
+    newTask.id = this.tasks.size + 1;
     this.tasks.append(newTask);
+    console.timeEnd('Task.addTask');
   }
 
-  // Save tasks to a file
   saveTasksToFile(filePath) {
+    console.time('Task.saveTasksToFile');
     const tasksArray = this.tasks.toArray();
     fs.writeFileSync(filePath, JSON.stringify(tasksArray, null, 2), 'utf8');
+    console.timeEnd('Task.saveTasksToFile');
   }
 
-  // Search tasks by name
   searchTaskByName(taskName, user) {
-    return this.tasks.filter(task => task.name.toLowerCase().includes(taskName.toLowerCase()) && task.username === user);
+    console.time('Task.searchTaskByName');
+    const result = this.tasks.filter(task =>
+      task.name.toLowerCase().includes(taskName.toLowerCase()) &&
+      task.username === user
+    );
+    console.timeEnd('Task.searchTaskByName');
+    return result;
   }
 }
 
