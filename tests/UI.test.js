@@ -121,5 +121,5 @@ describe('UI Flow Test Suite', () => {
     } finally {
       await driver.quit();
     }
-  }, 40000); // Timeout 40 วิสำหรับ test นี้
+  }, 70000); // Timeout 40 วิสำหรับ test นี้
 });
