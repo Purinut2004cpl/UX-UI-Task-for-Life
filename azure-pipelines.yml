@@ -1,36 +1,5 @@
-# Node.js
-# Build a general Node.js project with npm.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
-
 trigger:
   - main
-
-pool:
-  vmImage: 'ubuntu-latest'
-
-steps:
-  - task: UseNode@1
-    inputs:
-      version: '18.x'
-
-  - script: |
-      npm install
-      npm -g install jest
-      npm test
-    displayName: 'Install dependencies and test'
-
-  - task: ArchiveFiles@2
-    inputs:
-      rootFolderOrFile: '.'
-      includeRootFolder: false
-      archiveType: 'zip'
-      archiveFile: '$(Build.ArtifactStagingDirectory)/task-reminder.zip'
-
-  - task: PublishBuildArtifacts@1
-    inputs:
-      pathToPublish: '$(Build.ArtifactStagingDirectory)'
-      artifactName: 'drop'
 
 stages:
   - stage: Build
@@ -39,13 +8,35 @@ stages:
       - job: Build
         displayName: Build
         pool:
-          vmImage: $(vmImageName)
+          vmImage: 'ubuntu-latest'
 
         steps:
+          - task: UseNode@1
+            inputs:
+              version: '18.x'
+
+          - script: |
+              npm install
+              npm -g install jest
+              npm test
+            displayName: 'Install dependencies and test'
+
+          - task: ArchiveFiles@2
+            inputs:
+              rootFolderOrFile: '.'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/task-reminder.zip'
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: '$(Build.ArtifactStagingDirectory)'
+              artifactName: 'drop'
+
           - task: NodeTool@0
             inputs:
               versionSpec: '20.x'
-            displayName: 'Install Node.js'
+            displayName: 'Install Node.js (2nd Node)'
 
           - script: |
               npm install
