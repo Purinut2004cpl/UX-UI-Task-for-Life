@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="21" failures="0" errors="0" time="17.597">
-  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="0.558" tests="18">
+<testsuites name="jest tests" tests="21" failures="0" errors="0" time="15.293">
+  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T16:03:48" time="0.548" tests="18">
     <testcase classname="Task and LinkedList Class addTask and getAllTasks should work correctly" name="Task and LinkedList Class addTask and getAllTasks should work correctly" time="0.008">
     </testcase>
-    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.002">
+    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class getTasksByUsername should return filtered tasks" name="Task and LinkedList Class getTasksByUsername should return filtered tasks" time="0.001">
     </testcase>
@@ -33,19 +33,19 @@
     </testcase>
     <testcase classname="Task and LinkedList Class deleteLast on single-element list" name="Task and LinkedList Class deleteLast on single-element list" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" name="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" time="0.001">
+    <testcase classname="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" name="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" time="0.002">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteSelected should return null if no node matches condition" name="Task and LinkedList Class deleteSelected should return null if no node matches condition" time="0">
+    <testcase classname="Task and LinkedList Class deleteSelected should return null if no node matches condition" name="Task and LinkedList Class deleteSelected should return null if no node matches condition" time="0.001">
     </testcase>
   </testsuite>
-  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="0.769" tests="2">
-    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.243">
+  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T16:03:48" time="0.777" tests="2">
+    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.265">
     </testcase>
     <testcase classname="Encryption Utility should throw an error if decryption fails" name="Encryption Utility should throw an error if decryption fails" time="0.003">
     </testcase>
   </testsuite>
-  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="17.447" tests="1">
-    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="16.651">
+  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T16:03:48" time="15.145" tests="1">
+    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="14.517">
     </testcase>
   </testsuite>
 </testsuites>
