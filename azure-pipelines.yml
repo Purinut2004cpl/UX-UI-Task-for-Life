@@ -73,7 +73,7 @@ stages:
               searchFolder: '$(System.DefaultWorkingDirectory)'
 
           # รายงานโค้ดโคเวอร์เรจ
-          - task: PublishCodeCoverageResults@1
+          - task: PublishCodeCoverageResults@2
             condition: always()
             inputs:
               codeCoverageTool: 'Cobertura'
