@@ -22,7 +22,7 @@ describe('UI Flow Test Suite', () => {
       .addArguments('--no-sandbox')
       .addArguments('--disable-dev-shm-usage')
       .addArguments('--disable-gpu')
-      
+      .addArguments('--start-maximized');
 
     const driver = await new Builder()
       .forBrowser('chrome')
@@ -117,5 +117,5 @@ describe('UI Flow Test Suite', () => {
     } finally {
       await driver.quit();
     }
-  }, 80000); // ✅ ขยาย timeout ให้เหลือเฟือ
+  }, 80000);
 });

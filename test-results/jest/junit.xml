@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="21" failures="0" errors="0" time="14.929">
-  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:06:55" time="0.594" tests="18">
+<testsuites name="jest tests" tests="21" failures="0" errors="0" time="11.641">
+  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:34:04" time="0.57" tests="18">
     <testcase classname="Task and LinkedList Class addTask and getAllTasks should work correctly" name="Task and LinkedList Class addTask and getAllTasks should work correctly" time="0.009">
     </testcase>
     <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class getTasksByUsername should return filtered tasks" name="Task and LinkedList Class getTasksByUsername should return filtered tasks" time="0.001">
+    <testcase classname="Task and LinkedList Class getTasksByUsername should return filtered tasks" name="Task and LinkedList Class getTasksByUsername should return filtered tasks" time="0.002">
     </testcase>
     <testcase classname="Task and LinkedList Class searchTaskByName should return matching tasks for a user" name="Task and LinkedList Class searchTaskByName should return matching tasks for a user" time="0.002">
     </testcase>
@@ -15,11 +15,11 @@
     </testcase>
     <testcase classname="Task and LinkedList Class saveTasksToFile should write data to file" name="Task and LinkedList Class saveTasksToFile should write data to file" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteFirst should remove first node" name="Task and LinkedList Class deleteFirst should remove first node" time="0.002">
+    <testcase classname="Task and LinkedList Class deleteFirst should remove first node" name="Task and LinkedList Class deleteFirst should remove first node" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteLast should remove last node" name="Task and LinkedList Class deleteLast should remove last node" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteSelected should delete matching node" name="Task and LinkedList Class deleteSelected should delete matching node" time="0.004">
+    <testcase classname="Task and LinkedList Class deleteSelected should delete matching node" name="Task and LinkedList Class deleteSelected should delete matching node" time="0.003">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteSelected should delete head if matching" name="Task and LinkedList Class deleteSelected should delete head if matching" time="0.001">
     </testcase>
@@ -38,14 +38,14 @@
     <testcase classname="Task and LinkedList Class deleteSelected should return null if no node matches condition" name="Task and LinkedList Class deleteSelected should return null if no node matches condition" time="0.001">
     </testcase>
   </testsuite>
-  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:06:55" time="0.821" tests="2">
+  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:34:04" time="0.796" tests="2">
     <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.261">
     </testcase>
     <testcase classname="Encryption Utility should throw an error if decryption fails" name="Encryption Utility should throw an error if decryption fails" time="0.004">
     </testcase>
   </testsuite>
-  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:06:55" time="14.752" tests="1">
-    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="13.903">
+  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T18:34:04" time="11.485" tests="1">
+    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="10.677">
     </testcase>
   </testsuite>
 </testsuites>
