@@ -7,6 +7,29 @@
     "start": "node index.js",
     "test": "jest"
   },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "crypto": "^1.0.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "jest-junit": "^16.0.0",
+    "selenium-webdriver": "^4.31.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@babel/core": "^7.26.10",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "babel-jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "supertest": "^7.1.0",
+    "whatwg-fetch": "^3.6.20"
+  },
   "jest": {
     "collectCoverage": true,
     "coverageReporters": [
@@ -25,18 +48,8 @@
       ]
     ]
   },
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "crypto": "^1.0.1",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2",
-    "express-session": "^1.18.1",
-    "jest-junit": "^16.0.0",
-    "selenium-webdriver": "^4.31.0"
+  "transform": {
+    "^.+\\.(js|jsx)$": "babel-jest"
   },
-  "devDependencies": {
-    "jest": "^29.7.0"
-  }
+  "testEnvironment": "jsdom"
 }
