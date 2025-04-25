@@ -1,7 +1,7 @@
 const fs = require('fs');
 const Encryption = require('../util');
 
-util = new Encryption();
+const util = new Encryption(); 
 
 // Define a Node for the LinkedList
 class Node {
