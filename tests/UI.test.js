@@ -1,20 +1,19 @@
 const { Builder, By, until } = require('selenium-webdriver');
-const chrome = require('selenium-webdriver/chrome'); // ✅ ใช้ Chrome options
+const chrome = require('selenium-webdriver/chrome');
 const os = require('os');
 const path = require('path');
 
 describe('UI Flow Test Suite', () => {
   test('should complete full task flow', async () => {
-    // ✅ สร้าง user-data-dir แบบไม่ซ้ำกัน
-    const userDataDir = path.join(os.tmpdir(), `chrome-profile-${Date.now()}`);
+    const userDataDir = path.join(os.tmpdir(), `chrome-profile-${Date.now()}-${Math.random()}`);
     const options = new chrome.Options();
 
     options
       .addArguments('--no-sandbox')
       .addArguments('--disable-dev-shm-usage')
       .addArguments('--disable-gpu')
-      .addArguments(`--user-data-dir=${userDataDir}`);
-      // ❌ ไม่ใส่ '--headless' เพื่อให้เห็น browser
+      .addArguments('--headless=new') // ✅ ถ้ารันใน CI
+      .addArguments(`--user-data-dir=${userDataDir}`); // ✅ ไม่ซ้ำแน่นอน
 
     const driver = await new Builder()
       .forBrowser('chrome')

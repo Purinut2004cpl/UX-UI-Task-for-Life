@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="21" failures="0" errors="0" time="15.12">
-  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:41:36" time="0.591" tests="18">
-    <testcase classname="Task and LinkedList Class addTask and getAllTasks should work correctly" name="Task and LinkedList Class addTask and getAllTasks should work correctly" time="0.009">
+<testsuites name="jest tests" tests="21" failures="0" errors="0" time="17.597">
+  <testsuite name="Task and LinkedList Class" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="0.558" tests="18">
+    <testcase classname="Task and LinkedList Class addTask and getAllTasks should work correctly" name="Task and LinkedList Class addTask and getAllTasks should work correctly" time="0.008">
     </testcase>
-    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.001">
+    <testcase classname="Task and LinkedList Class getTaskById should return correct task" name="Task and LinkedList Class getTaskById should return correct task" time="0.002">
     </testcase>
     <testcase classname="Task and LinkedList Class getTasksByUsername should return filtered tasks" name="Task and LinkedList Class getTasksByUsername should return filtered tasks" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class searchTaskByName should return matching tasks for a user" name="Task and LinkedList Class searchTaskByName should return matching tasks for a user" time="0.002">
+    <testcase classname="Task and LinkedList Class searchTaskByName should return matching tasks for a user" name="Task and LinkedList Class searchTaskByName should return matching tasks for a user" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class loadTasksFromFile should read and parse tasks" name="Task and LinkedList Class loadTasksFromFile should read and parse tasks" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" name="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" time="0">
+    <testcase classname="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" name="Task and LinkedList Class loadTasksFromFile should handle errors gracefully" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class saveTasksToFile should write data to file" name="Task and LinkedList Class saveTasksToFile should write data to file" time="0.001">
     </testcase>
@@ -19,33 +19,33 @@
     </testcase>
     <testcase classname="Task and LinkedList Class deleteLast should remove last node" name="Task and LinkedList Class deleteLast should remove last node" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteSelected should delete matching node" name="Task and LinkedList Class deleteSelected should delete matching node" time="0.004">
+    <testcase classname="Task and LinkedList Class deleteSelected should delete matching node" name="Task and LinkedList Class deleteSelected should delete matching node" time="0.003">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteSelected should delete head if matching" name="Task and LinkedList Class deleteSelected should delete head if matching" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class LinkedList toArray and fromArray" name="Task and LinkedList Class LinkedList toArray and fromArray" time="0">
+    <testcase classname="Task and LinkedList Class LinkedList toArray and fromArray" name="Task and LinkedList Class LinkedList toArray and fromArray" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class LinkedList find returns null if not found" name="Task and LinkedList Class LinkedList find returns null if not found" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class LinkedList filter returns empty array if no match" name="Task and LinkedList Class LinkedList filter returns empty array if no match" time="0">
+    <testcase classname="Task and LinkedList Class LinkedList filter returns empty array if no match" name="Task and LinkedList Class LinkedList filter returns empty array if no match" time="0.001">
     </testcase>
     <testcase classname="Task and LinkedList Class deleteFirst, deleteLast, deleteSelected on empty list returns null" name="Task and LinkedList Class deleteFirst, deleteLast, deleteSelected on empty list returns null" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteLast on single-element list" name="Task and LinkedList Class deleteLast on single-element list" time="0.001">
+    <testcase classname="Task and LinkedList Class deleteLast on single-element list" name="Task and LinkedList Class deleteLast on single-element list" time="0">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" name="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" time="0">
+    <testcase classname="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" name="Task and LinkedList Class deleteLast should properly remove the last node from a list with multiple nodes" time="0.001">
     </testcase>
-    <testcase classname="Task and LinkedList Class deleteSelected should return null if no node matches condition" name="Task and LinkedList Class deleteSelected should return null if no node matches condition" time="0.001">
+    <testcase classname="Task and LinkedList Class deleteSelected should return null if no node matches condition" name="Task and LinkedList Class deleteSelected should return null if no node matches condition" time="0">
     </testcase>
   </testsuite>
-  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:41:36" time="0.8" tests="2">
-    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.241">
+  <testsuite name="Encryption Utility" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="0.769" tests="2">
+    <testcase classname="Encryption Utility should encrypt a string" name="Encryption Utility should encrypt a string" time="0.243">
     </testcase>
     <testcase classname="Encryption Utility should throw an error if decryption fails" name="Encryption Utility should throw an error if decryption fails" time="0.003">
     </testcase>
   </testsuite>
-  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:41:36" time="14.968" tests="1">
-    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="14.139">
+  <testsuite name="UI Flow Test Suite" errors="0" failures="0" skipped="0" timestamp="2025-04-25T15:49:48" time="17.447" tests="1">
+    <testcase classname="UI Flow Test Suite should complete full task flow" name="UI Flow Test Suite should complete full task flow" time="16.651">
     </testcase>
   </testsuite>
 </testsuites>
