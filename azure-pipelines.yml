@@ -108,4 +108,5 @@ stages:
           - upload: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
             displayName: 'Upload zip'
             condition: always()
-            artifact: drop
+            artifact: drop-$(Build.BuildId)
+
