@@ -1,8 +1,12 @@
 const { Builder, By, until } = require('selenium-webdriver');
 const chrome = require('selenium-webdriver/chrome');
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 
-// ✅ safeClick function
+// ✅ สร้าง user-data-dir แบบ unique ชั่วคราว
+const userDataDir = path.join(os.tmpdir(), `chrome-profile-${Date.now()}-${Math.random()}`);
+
 async function safeClick(driver, element) {
   await driver.executeScript("arguments[0].scrollIntoView({ block: 'center' });", element);
   await driver.wait(until.elementIsVisible(element), 15000);
@@ -22,7 +26,8 @@ describe('UI Flow Test Suite', () => {
       .addArguments('--no-sandbox')
       .addArguments('--disable-dev-shm-usage')
       .addArguments('--disable-gpu')
-      .addArguments('--start-maximized');
+      .addArguments('--start-maximized')
+      .addArguments(`--user-data-dir=${userDataDir}`); // ✅ เพิ่มเพื่อไม่ให้ชน
 
     const driver = await new Builder()
       .forBrowser('chrome')
