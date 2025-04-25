@@ -11,16 +11,25 @@ stages:
           vmImage: 'ubuntu-latest'
 
         steps:
+          # ติดตั้ง Chrome/Chromium สำหรับ Selenium WebDriver
+          - script: |
+              sudo apt-get update
+              sudo apt-get install -y chromium-browser
+            displayName: 'Install Chromium for Selenium'
+
+          # ใช้ Node.js เวอร์ชัน 18
           - task: UseNode@1
             inputs:
               version: '18.x'
 
+          # ติดตั้ง dependencies + Jest + รันเทสต์
           - script: |
               npm install
-              npm -g install jest
-              npm test
-            displayName: 'Install dependencies and test'
+              npm install -g jest
+              CI=true npm test
+            displayName: 'Install dependencies and run tests'
 
+          # Archive ไฟล์หลัง build/test
           - task: ArchiveFiles@2
             inputs:
               rootFolderOrFile: '.'
@@ -28,22 +37,26 @@ stages:
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/task-reminder.zip'
 
+          # Upload artifacts ที่ archive แล้ว
           - task: PublishBuildArtifacts@1
             inputs:
               pathToPublish: '$(Build.ArtifactStagingDirectory)'
               artifactName: 'drop'
 
+          # ติดตั้ง Node.js เวอร์ชัน 20 (ถ้าโปรเจกต์รองรับหลายเวอร์ชัน)
           - task: NodeTool@0
             inputs:
               versionSpec: '20.x'
             displayName: 'Install Node.js (2nd Node)'
 
+          # Build + Lint + Test (ถ้ามี)
           - script: |
               npm install
               npm run lint --if-present
-              npm run test --if-present
-            displayName: 'npm install, build and test'
+              CI=true npm run test --if-present
+            displayName: 'npm install, lint and test'
 
+          # รายงานผลเทสต์ JUnit (เช่น Jest-JUnit)
           - task: PublishTestResults@2
             condition: always()
             inputs:
@@ -51,6 +64,7 @@ stages:
               testResultsFiles: '**/test-results/jest/*.xml'
               searchFolder: '$(System.DefaultWorkingDirectory)'
 
+          # รายงาน eslint (ถ้ามี eslint-junit)
           - task: PublishTestResults@2
             condition: always()
             inputs:
@@ -58,12 +72,14 @@ stages:
               testResultsFiles: '**/eslint-results.xml'
               searchFolder: '$(System.DefaultWorkingDirectory)'
 
+          # รายงานโค้ดโคเวอร์เรจ
           - task: PublishCodeCoverageResults@1
             condition: always()
             inputs:
               codeCoverageTool: 'Cobertura'
               summaryFileLocation: '**/coverage/cobertura-coverage.xml'
 
+          # Cleanup ไฟล์ที่ไม่ต้องการ
           - task: CmdLine@2
             condition: always()
             inputs:
@@ -75,6 +91,7 @@ stages:
                 rm -rfv coverage
                 ls -l 
 
+          # Archive ไฟล์ทั้งหมดอีกรอบ (ถ้าต้องการ)
           - task: ArchiveFiles@2
             displayName: 'Archive files'
             condition: always()
@@ -85,6 +102,7 @@ stages:
               archiveFile: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
               replaceExistingArchive: true
 
+          # Upload zip archive
           - upload: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
             displayName: 'Upload zip'
             condition: always()
