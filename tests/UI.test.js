@@ -1,24 +1,8 @@
 const { Builder, By, until } = require('selenium-webdriver');
-const chrome = require('selenium-webdriver/chrome');
-const os = require('os');
-const path = require('path');
 
 describe('UI Flow Test Suite', () => {
   test('should complete full task flow', async () => {
-    const userDataDir = path.join(os.tmpdir(), `chrome-profile-${Date.now()}-${Math.random()}`);
-    const options = new chrome.Options();
-
-    options
-      .addArguments('--no-sandbox')
-      .addArguments('--disable-dev-shm-usage')
-      .addArguments('--disable-gpu')
-      .addArguments('--headless=new') // ✅ ถ้ารันใน CI
-      .addArguments(`--user-data-dir=${userDataDir}`); // ✅ ไม่ซ้ำแน่นอน
-
-    const driver = await new Builder()
-      .forBrowser('chrome')
-      .setChromeOptions(options)
-      .build();
+    let driver = await new Builder().forBrowser('chrome').build();
 
     try {
       // 1. หน้า Main
@@ -56,7 +40,7 @@ describe('UI Flow Test Suite', () => {
       await driver.executeScript("arguments[0].scrollIntoView(true);", taskLink);
       await driver.sleep(300);
       await driver.executeScript("arguments[0].click();", taskLink);
-      await driver.wait(until.urlContains('tasklist'), 15000);
+      await driver.wait(until.urlContains('tasklist'), 5000);
 
       // เพิ่ม Task 4 รายการ
       for (let i = 0; i < 4; i++) {
