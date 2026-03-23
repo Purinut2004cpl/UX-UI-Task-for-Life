@@ -10,118 +10,391 @@
 
 <body>
   <%- include('navbar') %>
+    <div class="main-layout">
 
+      <div class="left-section">
+        <!-- dashboard + task -->
+      </div>
+
+      <div class="right-section">
+        <!-- ADD TASK -->
+      </div>
+
+    </div>
+    <div class="dashboard">
+      <div class="card">Total Tasks: <%= tasks.length %>
+      </div>
+
+      <div class="card">
+        Completed: <%= tasks.filter(t=> t.completed).length %>
+      </div>
+
+      <div class="card">
+        Overdue:
+        <%= tasks.filter(t=> new Date(t.dueDate) < new Date()).length %>
+      </div>
+    </div>
+    <div class="filter-box" style="margin: 10px;">
+      <div class="filter-row">
+        <input type="date" id="filterDate" onchange="applyFilters()">
+        <button onclick="clearDate()">✖</button>
+      </div>
+    </div>
     <div class="task-container">
       <% tasks.forEach(function(task, index) { %>
-        <div class="task-item">
-          <strong>
-            <%= task.name %>
-          </strong>
-          <strong>Username:</strong> <%= task.username %><br>
-          <strong>Description:</strong><%= task.description %><br>
-          <strong>Priority:</strong> <%= task.priority %><br>
-
-                <!-- ปุ่ม toggle แสดง/ซ่อนฟอร์ม -->
-                <button type="button" class="btn btn-sm btn-outline-primary mb-2" data-index="<%= index %>"
-                  onclick="toggleEditForm(this)">
-                  Edit Task
-                </button>
+        <% const today=new Date(); today.setHours(0,0,0,0); const due=task.dueDate ? new Date(task.dueDate) : null; if
+          (due) due.setHours(0,0,0,0); const diff=due ? Math.ceil((due - today) / (1000 * 60 * 60 * 24)) : null; %>
+          <div class="task-item <%= diff <= 1 ? 'urgent' : '' %> <%= task.completed ? 'completed' : '' %>"
+            data-date="<%= task.dueDate %>" data-priority="<%= task.priority %>">
 
 
-                <!-- ฟอร์มที่จะแสดง/ซ่อน -->
-                <form id="editForm-<%= index %>" action="/task/edit/<%= task.id %>" method="POST"
-                  style="display: none;">
-                  <input type="text" name="name" value="<%= task.name %>" placeholder="Edit Task Name">
-                  <input type="text" name="description" value="<%= task.description %>"placeholder="Edit Task Description">
-                  <input type="text" name="priority" value="<%= task.priority %>" placeholder="Edit Task Priority">
-                  <button type="submit">Save Changes</button>
-                </form>
+            <div class="task-header">
+              <strong>
+                <%= task.name %>
+              </strong>
+
+              <form action="/task/toggle/<%= task.id %>" method="POST" style="margin:0;">
+                <input type="checkbox" onchange="handleToggle(this)" <%=task.completed ? 'checked' : '' %>>
+              </form>
+            </div>
+            <div class="task-row">
+              <strong>Username:</strong>
+              <span>
+                <%= task.username %>
+              </span>
+            </div>
+            <div class="task-row">
+              <strong>Progress:</strong>
+              <span>
+                <%= task.completed ? '✅ Completed' : '⏳ In progress' %>
+              </span>
+            </div>
+            <div class="task-row">
+              <strong>Description:</strong>
+              <span>
+                <%= task.description %>
+              </span>
+            </div>
+
+            <div class="task-row">
+              <strong>Priority:</strong>
+              <span class="
+            <%= task.priority === 'High' ? 'badge badge-danger' :
+            task.priority === 'Medium' ? 'badge badge-warning' :
+            'badge badge-success' %>">
+                <%= task.priority %>
+              </span>
+            </div>
+
+
+
+            <div class="task-row">
+              <strong>Due:</strong>
+              <span style="color: <%= diff < 0 ? 'red' : 'black' %>;">
+                <%= task.dueDate ? new Date(task.dueDate).toLocaleDateString('en-GB') : '-' %>
+              </span>
+            </div>
+
+            <div class="task-row">
+              <strong>Status:</strong>
+              <span style="color: <%= diff < 0 ? 'red' : 'green' %>;">
+                <%= diff < 0 ? 'Overdue ' + Math.abs(diff) + ' days' : 'เหลือ ' + diff + ' วัน' %>
+              </span>
+            </div>
+
+            <button onclick="openEditModal(
+  '<%= task.id %>',
+  '<%= task.name %>',
+  '<%= task.description %>',
+  '<%= task.priority %>',
+  '<%= task.dueDate ? new Date(task.dueDate).toISOString().split(" T")[0] : "" %>')">
+              Edit Task
+            </button>
+          </div>
+
+          <% }); %>
+    </div>
+
+    <div id="settingModal" class="modal-overlay">
+
+      <div class="setting-box">
+
+        <h2 class="setting-title">⚙ Task Settings</h2>
+
+        <div class="setting-section">
+          <p>Danger Zone</p>
+
+          <form action="/task/deleteFirst" method="POST">
+            <button class="danger-btn">Delete First Task</button>
+          </form>
+
+          <form action="/task/deleteLast" method="POST">
+            <button class="danger-btn">Delete Last Task</button>
+          </form>
         </div>
-        <% }); %>
+
+        <div class="setting-section">
+          <p>Delete Specific Task</p>
+
+          <form action="/task/delete" method="POST">
+            <select name="taskId" required class="input">
+              <% tasks.forEach(function(task) { %>
+                <option value="<%= task.id %>">
+                  <%= task.name %>
+                </option>
+                <% }); %>
+            </select>
+
+            <button class="danger-btn">Delete Selected</button>
+          </form>
+        </div>
+        <div class="setting-section">
+          <p>Display Settings</p>
+          <label style="color: black;">
+            <input type="checkbox" id="toggleCompleted" onchange="applyFilters()">
+            ✅ Show Completed
+          </label>
+          <select id="priorityFilter" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <button type="button" class="close-btn" onclick="closeSetting()">Close</button>
+
+      </div>
+
     </div>
+    <script>
+      function handleToggle(el) {
+        el.disabled = true;
+        el.form.submit();
+      }
+    </script>
+    <script>
+      function openModal() {
+        document.getElementById('taskModal').style.display = 'flex';
+      }
 
+      function closeModal() {
+        document.getElementById('taskModal').style.display = 'none';
+      }
+    </script>
+    <script>
+      function openSetting() {
+        document.getElementById('settingModal').style.display = 'flex';
+      }
 
-    <!-- ปุ่ม toggle -->
-    <button onclick="toggleTaskTools()" style="margin-right: 10px; margin-left: 10px;" class="btn btn-secondary mb-3">Setting Task</button>
+      function closeSetting() {
+        document.getElementById('settingModal').style.display = 'none';
+      }
+    </script>
 
-    <!-- กล่องปุ่มที่ต้องการซ่อน -->
-    <div id="taskTools" style="display: none;">
-      <!-- Delete First Task Button -->
-      <form action="/task/deleteFirst" method="POST" style="margin-bottom: 10px;">
-        <button type="submit" class="btn btn-danger">Delete First Task</button>
-      </form>
+    <div id="taskModal" class="modal-overlay">
 
-      <!-- Delete Last Task Button -->
-      <form action="/task/deleteLast" method="POST" style="margin-bottom: 10px;">
-        <button type="submit" class="btn btn-danger">Delete Last Task</button>
-      </form>
+      <div class="modal-box">
 
-      <!-- Delete Selected Task -->
-      <form action="/task/delete" method="POST" style="margin-bottom: 20px;">
-        <select name="taskId" required class="form-control mb-2">
-          <% tasks.forEach(function(task) { %>
-            <option value="<%= task.id %>">
-              <%= task.name %>
-            </option>
-            <% }); %>
-        </select>
-        <button type="submit" class="btn btn-danger">Delete Selected Task</button>
-      </form>
+        <h2 class="add-title">Add Task</h2>
+
+        <form action="/tasks" method="POST">
+
+          <input class="input" type="text" name="name" placeholder="Task Name" required>
+
+          <textarea class="input" name="description" placeholder="Task Description" required></textarea>
+
+          <select name="priority" class="input" required>
+            <option value="">Select Priority</option>
+            <option value="Low">🟢 Low</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="High">🔴 High</option>
+          </select>
+
+          <input class="input" type="date" name="dueDate" required>
+
+          <div class="modal-actions">
+            <button class="add-btn" type="submit">Add Task</button>
+            <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+          </div>
+
+        </form>
+        <div class="setting-section">
+          <p>📊 Task Overview</p>
+
+          <div class="stat">
+            Total: <%= tasks.length %>
+          </div>
+
+          <div class="stat">
+            Completed: <%= tasks.filter(t=> t.completed).length %>
+          </div>
+
+          <div class="stat">
+            Overdue: <%= tasks.filter(t=> new Date(t.dueDate) < new Date()).length %>
+          </div>
+        </div>
+      </div>
+
     </div>
+    <div id="editModal" class="modal-overlay">
 
+      <div class="modal-box">
+
+        <h2 class="add-title">Edit Task</h2>
+
+        <form id="editForm" method="POST">
+
+          <input class="input" type="text" name="name" id="editName" required>
+
+          <textarea class="input" name="description" id="editDesc" required></textarea>
+
+          <select name="priority" class="input" id="editPriority">
+            <option value="Low">🟢 Low</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="High">🔴 High</option>
+          </select>
+
+          <input class="input" type="date" name="dueDate" id="editDate" required>
+
+          <div class="modal-actions">
+            <button class="add-btn" type="submit">Save</button>
+            <button type="button" class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+    <script>
+      window.onclick = function (e) {
+        const setting = document.getElementById('settingModal');
+        const task = document.getElementById('taskModal');
+        const edit = document.getElementById('editModal');
+
+        if (e.target === setting) closeSetting();
+        if (e.target === task) closeModal();
+        if (e.target === edit) closeEditModal();
+      }
+    </script>
+    <script>
+      function openEditModal(id, name, desc, priority, dueDate) {
+        document.getElementById('editName').value = name;
+        document.getElementById('editDesc').value = desc;
+        document.getElementById('editPriority').value = priority;
+        document.getElementById('editDate').value = dueDate;
+
+        const form = document.getElementById('editForm');
+        form.action = '/task/edit/' + id;
+
+        document.getElementById('editModal').style.display = 'flex';
+      }
+
+      function closeEditModal() {
+        document.getElementById('editModal').style.display = 'none';
+      }
+    </script>
+    <script>
+      function clearDate() {
+        document.getElementById('filterDate').value = '';
+        applyFilters();
+      }</script>
+    <script>
+      window.onload = function () {
+        const checkbox = document.getElementById('toggleCompleted');
+
+        const saved = localStorage.getItem('showCompleted') === 'true';
+
+        checkbox.checked = saved;
+
+        applyFilters();
+      }
+    </script>
+    <!-- ปุ่ม setting -->
+    <button class="setting-btn" onclick="openSetting()">⚙</button>
+    <!-- ปุ่ม Addnew Task -->
+    <button class="fab" onclick="openModal()" title="Add Task">+</button>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const total = <%= tasks.length %>;
+      const completed = <%= tasks.filter(t => t.completed).length %>;
+      const pending = total - completed;
+
+      window.addEventListener('load', function () {
+        const ctx = document.getElementById('taskChart');
+
+        if (!ctx) return; // กัน error
+
+        new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Completed', 'Pending'],
+            datasets: [{
+              data: [<%= tasks.filter(t => t.completed).length %>, <%= tasks.length - tasks.filter(t => t.completed).length %>],
+              backgroundColor: ['#28a745', '#dc3545'],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      });
+    </script>
+    <script>
+      function applyFilters() {
+        const showCompleted = document.getElementById('toggleCompleted').checked;
+        localStorage.setItem('showCompleted', showCompleted);
+        const priority = document.getElementById('priorityFilter')?.value;
+        const date = document.getElementById('filterDate')?.value;
+
+        const tasks = document.querySelectorAll('.task-item');
+
+        tasks.forEach(task => {
+          const isCompleted = task.classList.contains('completed');
+          const taskPriority = task.getAttribute('data-priority');
+          const taskDate = task.getAttribute('data-date');
+
+          let visible = true;
+
+          if (!showCompleted && isCompleted) visible = false;
+          if (priority && taskPriority !== priority) visible = false;
+          if (date && taskDate?.split('T')[0] !== date) visible = false;
+
+          task.style.display = visible ? 'flex' : 'none';
+        });
+      }
+    </script>
+    <div class="chart-box fixed-chart">
+      <h5 style="text-align:center;">Task Status</h5>
+      <canvas id="taskChart"></canvas>
+    </div>
     <script>
       function toggleEditForm(button) {
         const index = button.getAttribute('data-index');
         const form = document.getElementById('editForm-' + index);
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
-      }
-
-      function toggleTaskTools() {
-        const tools = document.getElementById('taskTools');
-        tools.style.display = tools.style.display === 'none' ? 'block' : 'none';
-      }
-    </script>
-
-        <div class="task-container">
-          <div class="Addnew"
-            style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
-            <form class="addnewform" action="/tasks" method="POST">
-              <h2 style="font-weight: bold; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">ADD TASK</h2>
-              <input id="taskname" class="boxadd" type="text" name="name" placeholder="Task Name" required><br>
-              <textarea id="taskdescription" class="boxadd" name="description" placeholder="Task Description" required></textarea><br>
-              <input id="taskpriority" class="boxadd" type="text" name="priority" placeholder="Task Priority" required><br>
-              <button type="submit">Add Task</button>
-            </form>
-          </div>
-
-
-
+      }</script>
 </body>
 <style>
   body {
     font-family: Arial, sans-serif;
-    background: url('https://photos.swu.ac.th/storage/cache/photo/photo-24959-large.jpeg') no-repeat center center fixed;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-    margin: 0;
-    padding-top: 120px;
+    background: url('/photo-24959-large.jpg') no-repeat center center fixed;
+    margin: 30px 0 0 0;
+    padding-top: 105px;
   }
 
   .task-container {
     display: flex;
-    /* ใช้ Flexbox */
     flex-wrap: wrap;
-    /* ให้ task ห่อหุ้มในบรรทัดใหม่เมื่อเต็ม */
     gap: 20px;
-    /* ระยะห่างระหว่างแต่ละ task */
-    justify-content: flex-start;
-    /* จัดเรียงจากซ้ายไปขวา */
-    padding-top: 60px;
     padding-left: 10px;
-
-
   }
 
   .task-box {
@@ -141,44 +414,34 @@
   }
 
   .task-item {
-    background: rgb(255, 255, 255);
-    width: 280px;
-    /* กำหนดความกว้างของแต่ละ task */
-    height: 280px;
-    /* กำหนดความสูง */
-    padding: 10px;
-    /* ระยะห่างภายใน */
+    background: white;
+    width: 300px;
+    min-height: 220px;
+    padding: 16px;
+    border-radius: 12px;
+
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-radius: 15px;
-    opacity: 90%;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    word-break: break-all;
-    white-space: normal;
-    max-height: 280px;
-    overflow-y: auto;
+    gap: 6px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
   }
 
-
-
   .Addnew {
-    background: #990000;
+    background: rgba(255, 255, 255, 0.95);
     width: 280px;
-    /* กำหนดความกว้างของแต่ละ task */
-    height: 280px;
-    /* กำหนดความสูง */
-    padding: 10px;
-    /* ระยะห่างภายใน */
+    padding: 20px;
+    border-radius: 15px;
+
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-radius: 15px;
-    margin-right: 20px;
+    gap: 10px;
 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    position: sticky;
+    top: 120px;
   }
 
   .boxadd {
@@ -194,12 +457,372 @@
     /* ป้องกันการขยายขนาดผิดปกติ */
   }
 
-  .btn-danger{
+  .btn-danger {
     color: #000000;
     background-color: #f8f8f8;
     border-color: grey;
     font-weight: bold;
-   }
+  }
+
+  .task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .urgent {
+    border: 2px solid red;
+  }
+
+  .task-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .task-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .dashboard {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-left: 10px;
+  }
+
+  .card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 150px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .main-layout {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+  }
+
+  .left-section {
+    flex: 3;
+  }
+
+  .right-section {
+    flex: 1;
+  }
+
+  .Addnew {
+    position: sticky;
+    top: 120px;
+  }
+
+  .add-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  }
+
+  .add-btn {
+    background: #049c1d;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    display: block;
+    margin: 10px auto 0 auto;
+    width: 70%;
+  }
+
+  .add-btn:hover {
+    background: #1ee418;
+  }
+
+  .addnewform {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+  }
+
+  .cancel-btn {
+    background: #fd2525;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    display: block;
+    margin: 10px auto 0 auto;
+    width: 70%;
+  }
+
+  .fab,
+  .setting-btn {
+    position: fixed;
+    right: 30px;
+
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+
+    display: flex;
+    /* 🔥 สำคัญ */
+    align-items: center;
+    /* 🔥 กลางแนวตั้ง */
+    justify-content: center;
+    /* 🔥 กลางแนวนอน */
+
+    font-size: 26px;
+
+    border: none;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+
+  .fab {
+    bottom: 30px;
+    background: #e60000;
+    color: white;
+  }
+
+  .setting-btn {
+    bottom: 100px;
+    background: #6c757d;
+    color: white;
+  }
+
+  .fab:hover,
+  .setting-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .fab,
+  .setting-btn {
+    transition: all 0.2s ease;
+  }
+
+  .fab:active,
+  .setting-btn:active {
+    transform: scale(0.95);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+  }
+
+  .setting-box {
+    background: rgb(255, 255, 255);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 25px;
+    border-radius: 16px;
+    width: 350px;
+
+    color: rgb(0, 0, 0);
+  }
+
+  .setting-title {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .setting-section {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .setting-section p {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 8px;
+  }
+
+  .danger-btn {
+    width: 100%;
+    margin-top: 5px;
+
+    background: #ff4d4d;
+    color: white;
+
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .danger-btn:hover {
+    background: #e60000;
+  }
+
+  .close-btn {
+    margin: 15px auto 0 auto;
+    background: #6c757d;
+    color: white;
+    display: block;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    width: 60%;
+    cursor: pointer;
+  }
+
+  .close-btn:hover {
+    background: #495057;
+  }
+
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .stat {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  .completed {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  .chart-box {
+    width: 100%;
+    /* ให้ยืดตาม fixed-chart */
+    background: white;
+    padding: 10px;
+    /* ลด padding จะได้ไม่อึดอัด */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 📌 ตัวหลักควบคุมขนาด */
+  .fixed-chart {
+    position: fixed;
+    right: 20px;
+    top: 180px;
+    width: 180px;
+    height: 220px;
+    z-index: 999;
+  }
+
+  /* 📌 ตัวกราฟจริง */
+  #taskChart {
+    width: 100% !important;
+    height: 160px !important;
+    /* 🔥 ลดจาก 160 */
+  }
+
+  .task-container {
+    margin-right: 300px;
+  }
+
+  .fixed-chart:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 5px;
+  }
+
+  .filter-row button {
+    border: none;
+    background: #dc3545;
+    color: white;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .filter-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px;
+  }
+
+  #filterDate {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  #filterDate:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+  }
+
+  form[id^="editForm"] {
+    margin-top: 10px;
+    z-index: 10;
+  }
 </style>
 
 </html>

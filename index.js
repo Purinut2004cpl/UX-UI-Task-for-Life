@@ -72,9 +72,13 @@ app.post('/task/delete', authController.authenticate, taskController.deleteSelec
 
 //search
 app.get('/search', authController.authenticate, taskController.searchTask);
+//ทำให้ /asset/... ถูกเรียกผ่าน browser ได้
+app.use(express.static('asset'));
 
 // Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
+app.post('/task/toggle/:id', taskController.toggleTask);

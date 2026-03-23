@@ -2,15 +2,29 @@ const Task = require('../models/taskModel');
 
 // ฟังก์ชันสำหรับแสดงรายการงานทั้งหมด
 exports.getTasks = (req, res) => {
-  const taskModel = new Task(); // สร้าง instance ของ Task
-  taskModel.loadTasksFromFile('./data/tasks.json'); // โหลดงานจากไฟล์ (ถ้ามี)
+  const taskModel = new Task();
+  taskModel.loadTasksFromFile('./data/tasks.json');
 
-  const tasks = taskModel.getAllTasks(); // ดึงข้อมูลงานทั้งหมด
-  res.render('taskList', { tasks: tasks });
+  let tasks = taskModel.getAllTasks();
+
+  const priorityOrder = { High: 1, Medium: 2, Low: 3 };
+
+  tasks.sort((a, b) => {
+    if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+      return priorityOrder[a.priority] - priorityOrder[b.priority];
+    }
+    return new Date(a.dueDate) - new Date(b.dueDate);
+  });
+
+
+  const activeTasks = tasks.filter(t => !t.completed);
+  const completedTasks = tasks.filter(t => t.completed);
+
+  res.render('taskList', { activeTasks, completedTasks });
 };
 // ฟังก์ชันสำหรับเพิ่ม task ใหม่
 exports.addTask = (req, res) => {
-  const { name, description, priority } = req.body;  // รับข้อมูลจากฟอร์ม
+  const { name, description, priority, dueDate } = req.body;  // รับข้อมูลจากฟอร์ม
 
   // ตรวจสอบว่าผู้ใช้มีการล็อกอินหรือไม่
   if (!req.session.user) {
@@ -19,10 +33,12 @@ exports.addTask = (req, res) => {
 
   // สร้าง task ใหม่
   const newTask = {
-    username: req.session.user.username,  // ผู้ใช้ที่ล็อกอิน
+    username: req.session.user.username,
     name: name,
     description: description,
-    priority: priority
+    priority: priority,
+    dueDate: req.body.dueDate,
+    completed: false
   };
 
   // ใช้ Task model เพื่อเพิ่ม task
@@ -35,9 +51,9 @@ exports.addTask = (req, res) => {
 };
 exports.editTask = (req, res) => {
   const taskId = req.params.id;  // รับ ID ของ task ที่จะทำการแก้ไข
-  const { name, description, priority } = req.body;  // ข้อมูลใหม่ที่ต้องการแก้ไข
+  const { name, description, priority, dueDate } = req.body;  // ข้อมูลใหม่ที่ต้องการแก้ไข
 
-  const taskModel = new Task(); 
+  const taskModel = new Task();
   taskModel.loadTasksFromFile('./data/tasks.json');  // โหลดงานจากไฟล์
   const task = taskModel.getTaskById(taskId);  // หางานจาก ID
 
@@ -45,7 +61,8 @@ exports.editTask = (req, res) => {
     task.name = name || task.name;
     task.description = description || task.description;
     task.priority = priority || task.priority;
-    
+    task.dueDate = dueDate || task.dueDate;
+
     taskModel.saveTasksToFile('./data/tasks.json'); // บันทึกการเปลี่ยนแปลงลงในไฟล์
     res.redirect('/taskList');  // รีไดเรกต์ไปที่หน้ารายการงาน
   } else {
@@ -115,17 +132,38 @@ exports.deleteSelectedTask = (req, res) => {
 };
 
 exports.searchTask = (req, res) => {
-  const searchName = req.query.q; // Get the value of ?q=something
-    if (searchName) {
-      const taskModel = new Task();
-      taskModel.loadTasksFromFile('./data/tasks.json'); // โหลดงานจากไฟล์
-      const user = req.session.user.username;
-      const foundtask = taskModel.searchTaskByName(searchName, user);
-      res.render('taskList', { tasks: foundtask }); // รีไดเรกต์ไปที่หน้ารายการงาน
-    } else {
-      const taskModel = new Task();
-      taskModel.loadTasksFromFile('./data/tasks.json'); // โหลดงานจากไฟล์
-      const tasks = taskModel.getAllTasks(); // ดึงข้อมูลงานทั้งหมด
-      res.render('taskList', { tasks: tasks }); // รีไดเรกต์ไปที่หน้ารายการงาน
-    }
-}
+  const searchName = req.query.q;
+
+  const taskModel = new Task();
+  taskModel.loadTasksFromFile('./data/tasks.json');
+
+  let tasks;
+
+  if (searchName) {
+    const user = req.session.user.username;
+    tasks = taskModel.searchTaskByName(searchName, user);
+  } else {
+    tasks = taskModel.getAllTasks();
+  }
+  const activeTasks = tasks.filter(t => !t.completed);
+  const completedTasks = tasks.filter(t => t.completed);
+
+  res.render('taskList', { activeTasks, completedTasks });
+};
+
+exports.toggleTask = (req, res) => {
+  const taskId = req.params.id;
+
+  const taskModel = new Task();
+  taskModel.loadTasksFromFile('./data/tasks.json');
+
+  const task = taskModel.getTaskById(taskId);
+
+  if (task) {
+    task.completed = !task.completed;
+    taskModel.saveTasksToFile('./data/tasks.json');
+  }
+
+  res.redirect('/taskList');
+};
+
