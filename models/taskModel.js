@@ -42,12 +42,6 @@ class Task {
     return result.rows[0];
   }
 
-  async deleteTask(taskId) {
-    await pool.query(
-      'DELETE FROM tasks WHERE id = $1',
-      [taskId]
-    );
-  }
 
   async searchTaskByName(taskName, email) {
     const result = await pool.query(
@@ -70,7 +64,7 @@ class Task {
   async updateTask(taskId, updatedTask) {
   const result = await pool.query(
     `UPDATE tasks
-     SET title = $1, description = $2, status = $3, deadline = $4
+     SET title = $1, description = $2, status = $3, priority  = $4,deadline = $5
      WHERE id = $5
      RETURNING *`,
     [

@@ -1,6 +1,4 @@
-const fs = require('fs');
-const path = require('path');
-const usersFile = path.join(__dirname, '../data/users.json');
+const pool = require('../db');
 
 // Show Register Page
 exports.showRegisterPage = (req, res) => {
@@ -12,44 +10,71 @@ exports.showLoginPage = (req, res) => {
   res.render('login', { error: null });
 };
 
-// Register a user
-exports.register = (req, res) => {
+// Register
+exports.register = async (req, res) => {
   const { username, password } = req.body;
-  const users = JSON.parse(fs.readFileSync(usersFile, 'utf-8'));
 
-  const userExists = users.find(user => user.username === username);
-  if (userExists) {
-    return res.render('register', { error: 'User already exists' });
+  try {
+    // เช็ค user ซ้ำ
+    const existingUser = await pool.query(
+      'SELECT * FROM users WHERE name = $1',
+      [username]
+    );
+
+    if (existingUser.rows.length > 0) {
+      return res.render('register', { error: 'User already exists' });
+    }
+
+    // เพิ่ม user
+    const result = await pool.query(
+      'INSERT INTO users(name, password) VALUES($1, $2) RETURNING *',
+      [username, password]
+    );
+
+    res.redirect('/login');
+  } catch (err) {
+    console.error(err);
+    res.render('register', { error: 'Error registering user' });
   }
+};
 
-  const newUser = { username, password };
-  users.push(newUser);
-  fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
+// Login
+exports.login = async (req, res) => {
+  const { username, password } = req.body;
 
+  try {
+    const result = await pool.query(
+      'SELECT * FROM users WHERE name = $1',
+      [username]
+    );
+
+    const user = result.rows[0];
+
+    if (!user || user.password !== password) {
+      return res.render('login', { error: 'Invalid credentials' });
+    }
+
+    // เก็บ session
+    req.session.user = {
+      id: user.id,
+      email: user.email,   // เผื่อใช้ใน taskModel
+      username: user.name
+    };
+
+    res.redirect('/');
+  } catch (err) {
+    console.error(err);
+    res.render('login', { error: 'Login error' });
+  }
+};
+
+// Logout
+exports.logout = (req, res) => {
+  req.session.destroy();
   res.redirect('/login');
 };
 
-// Login a user
-exports.login = (req, res) => {
-  const { username, password } = req.body;
-  const users = JSON.parse(fs.readFileSync(usersFile, 'utf-8'));
-
-  const user = users.find(user => user.username === username && user.password === password);
-  if (!user) {
-    return res.render('login', { error: 'Invalid credentials' });  // ส่งข้อความ error หากไม่พบข้อมูลผู้ใช้
-  }
-
-  // ตั้งค่า session ให้กับผู้ใช้
-  req.session.user = { username: user.username };  // เก็บข้อมูลผู้ใช้ที่เข้าสู่ระบบลงใน session
-  res.redirect('/');  // รีไดเรกต์ไปที่หน้าแรก หรือหน้าอื่น ๆ หลังจากล็อกอินสำเร็จ
-};
-// Logout a user
-exports.logout = (req, res) => {
-  req.session.destroy();  // ลบข้อมูล session
-  res.redirect('/login');  // รีไดเรกต์ไปที่หน้า login
-};
-
-// Authenticate user ตรวจสอบว่า session.user มีอยู่หรือไม่
+// Authenticate
 exports.authenticate = (req, res, next) => {
   if (!req.session.user) {
     return res.redirect('/login');
@@ -57,24 +82,26 @@ exports.authenticate = (req, res, next) => {
   next();
 };
 
-// แสดงหน้า forgot.ejs
+// Forgot Page
 exports.showForgotPage = (req, res) => {
-  res.render('forgot', { message: null });  // ไม่ต้องส่ง session ไปที่หน้า forgot
+  res.render('forgot', { message: null });
 };
+
+// Notification
 exports.notification = (req, res) => {
-  // ส่ง session และข้อความไปที่หน้า notification
-  res.render('notification', { session: req.session, message: 'Welcome to the notification page!' });
+  res.render('notification', {
+    session: req.session,
+    message: 'Welcome to the notification page!'
+  });
 };
 
-
+// Forgot Password (mock)
 exports.handleForgotPassword = (req, res) => {
   const { email } = req.body;
 
-  // ตัวอย่างการ mock การส่งลิงก์ reset (ควรเปลี่ยนเป็นการตรวจสอบอีเมลจริงในระบบ)
   console.log(`📧 Reset password link sent to: ${email}`);
 
-  // ส่งข้อความไปยังหน้า forgot.ejs
   res.render('forgot', {
-    message: `Reset password link has been sent to ${email}.`,
+    message: `Reset password link has been sent to ${email}.`
   });
 };

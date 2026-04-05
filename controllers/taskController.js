@@ -2,12 +2,16 @@ const Task = require('../models/taskModel');
 
 // 📌 แสดงรายการ task
 exports.getTasks = async (req, res) => {
+  
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
   const taskModel = new Task();
-
   const tasks = await taskModel.getTasksByEmail(req.session.user.email);
 
   const activeTasks = tasks.filter(t => t.status !== 'completed');
   const completedTasks = tasks.filter(t => t.status === 'completed');
+
 
   res.render('taskList', { activeTasks, completedTasks });
 };
@@ -27,6 +31,7 @@ exports.addTask = async (req, res) => {
       title: name,
       description: description,
       status: 'pending',
+      priority: priority,
       deadline: dueDate
     },
     req.session.user.id
@@ -41,11 +46,15 @@ exports.editTask = async (req, res) => {
   const { name, description, priority, dueDate } = req.body;
 
   const taskModel = new Task();
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
 
   await taskModel.updateTask(taskId, {
     title: name,
     description: description,
     status: 'pending',
+    priority: priority,
     deadline: dueDate
   });
 
@@ -55,10 +64,13 @@ exports.editTask = async (req, res) => {
 // 📌 ลบ task (ใช้ตัวเดียวพอ)
 exports.deleteSelectedTask = async (req, res) => {
   const taskId = req.body.taskId;
-
   const taskModel = new Task();
 
-  await taskModel.deleteTask(taskId);
+  const deleted = await taskModel.deleteTask(taskId);
+
+  if (!deleted) {
+    return res.status(404).send('Task not found');
+  }
 
   res.redirect('/taskList');
 };
@@ -68,7 +80,9 @@ exports.searchTask = async (req, res) => {
   const searchName = req.query.q;
 
   const taskModel = new Task();
-
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
   let tasks;
 
   if (searchName) {
@@ -91,10 +105,13 @@ exports.searchTask = async (req, res) => {
 // 📌 toggle status
 exports.toggleTask = async (req, res) => {
   const taskId = req.params.id;
-
   const taskModel = new Task();
 
   const task = await taskModel.getTaskById(taskId);
+
+  if (!task) {
+    return res.status(404).send('Task not found');
+  }
 
   const newStatus =
     task.status === 'completed' ? 'pending' : 'completed';
@@ -103,6 +120,7 @@ exports.toggleTask = async (req, res) => {
     title: task.title,
     description: task.description,
     status: newStatus,
+    priority: task.priority,
     deadline: task.deadline
   });
 
