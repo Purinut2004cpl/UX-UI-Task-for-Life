@@ -2,7 +2,7 @@ const Task = require('../models/taskModel');
 
 // 📌 แสดงรายการ task
 exports.getTasks = async (req, res) => {
-  
+
   if (!req.session.user) {
     return res.redirect('/login');
   }
@@ -13,7 +13,11 @@ exports.getTasks = async (req, res) => {
   const completedTasks = tasks.filter(t => t.status === 'completed');
 
 
-  res.render('taskList', { activeTasks, completedTasks });
+  res.render('taskList', {
+    activeTasks,
+    completedTasks,
+    tasks
+  });
 };
 
 // 📌 เพิ่ม task
@@ -50,10 +54,12 @@ exports.editTask = async (req, res) => {
     return res.redirect('/login');
   }
 
+  const oldTask = await taskModel.getTaskById(taskId);
+
   await taskModel.updateTask(taskId, {
     title: name,
     description: description,
-    status: 'pending',
+    status: oldTask.status,
     priority: priority,
     deadline: dueDate
   });
@@ -63,14 +69,24 @@ exports.editTask = async (req, res) => {
 
 // 📌 ลบ task (ใช้ตัวเดียวพอ)
 exports.deleteSelectedTask = async (req, res) => {
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
+
   const taskId = req.body.taskId;
   const taskModel = new Task();
 
-  const deleted = await taskModel.deleteTask(taskId);
+  const task = await taskModel.getTaskById(taskId);
 
-  if (!deleted) {
+  if (!task) {
     return res.status(404).send('Task not found');
   }
+
+  if (task.user_id !== req.session.user.id) {
+    return res.status(403).send('Unauthorized');
+  }
+
+  await taskModel.deleteTask(taskId);
 
   res.redirect('/taskList');
 };
@@ -99,11 +115,18 @@ exports.searchTask = async (req, res) => {
   const activeTasks = tasks.filter(t => t.status !== 'completed');
   const completedTasks = tasks.filter(t => t.status === 'completed');
 
-  res.render('taskList', { activeTasks, completedTasks });
+  res.render('taskList', {
+    activeTasks,
+    completedTasks,
+    tasks
+  });
 };
 
 // 📌 toggle status
 exports.toggleTask = async (req, res) => {
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
   const taskId = req.params.id;
   const taskModel = new Task();
 
