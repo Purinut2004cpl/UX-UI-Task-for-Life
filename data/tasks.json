@@ -1,28 +1,28 @@
 [
   {
     "username": "turk",
-    "name": "test",
-    "description": "test",
-    "priority": "Low",
-    "dueDate": "2026-03-26",
+    "name": "Clean Data",
+    "description": "ตรวจสอบความถูกต้อง",
+    "priority": "Medium",
+    "dueDate": "2026-03-29",
     "completed": false,
-    "id": 7
+    "id": 1
   },
   {
     "username": "turk",
-    "name": "ตอง",
-    "description": "เด็ก GEP",
+    "name": "Check outlier",
+    "description": "เช็คค่าความผิดปกติ",
     "priority": "High",
-    "dueDate": "2026-03-25",
+    "dueDate": "2026-04-04",
     "completed": false,
     "id": 2
   },
   {
     "username": "turk",
-    "name": "ใบหม่อน",
-    "description": "เพื่อนตอน ม.1",
-    "priority": "High",
-    "dueDate": "2026-03-05",
+    "name": "หาข้อมูลจัดการข้อมูล DATABASE",
+    "description": "ไม่มี",
+    "priority": "Low",
+    "dueDate": "2026-04-04",
     "completed": false,
     "id": 3
   }
